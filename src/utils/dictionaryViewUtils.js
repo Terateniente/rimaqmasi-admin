@@ -34,48 +34,113 @@ export const parseDefinitionText = (value) => {
   return { termino, origen, destino, raw: text };
 };
 
-const getVisibleTranslationContext = (value) => {
+const getVisibleTranslationContext = (value, sourceTerm = '', targetTerm = '') => {
   const context = String(value || '').trim();
-  return /^Traducción de .+(?: al español| como .+)\.?$/iu.test(context) ? '' : context;
+  if (!context) return '';
+  if (/^Traducción de .+(?: al [^\s.]+| como .+)\.?$/iu.test(context)) return '';
+  const eqMatch = context.match(/^(.+?)\s*=\s*(.+)$/);
+  if (eqMatch) {
+    const left = eqMatch[1].trim().toLocaleLowerCase('es');
+    const right = eqMatch[2].trim().toLocaleLowerCase('es');
+    const source = String(sourceTerm || '').trim().toLocaleLowerCase('es');
+    const target = String(targetTerm || '').trim().toLocaleLowerCase('es');
+    if ((left === source && right === target) || (left === target && right === source)) {
+      return '';
+    }
+  }
+  return context;
 };
 
 export const getWordTranslations = (palabra, idiomas = []) => {
   const translations = [];
-  const relations = palabra?.traduccionesOrigen || palabra?.traducciones_origen || [];
+  const sourceWordId = palabra?.palabra_id ?? palabra?.palabras_id ?? palabra?.id;
+  const sourceLanguageId = palabra?.idioma_id ?? palabra?.idiomas_id ?? getIdiomaId(palabra?.idioma);
+  const sourceTerm = String(palabra?.termino || '').trim();
+  const sourceDefinition = (palabra?.definiciones || []).find(
+    (definition) => String(definition.idioma_definicion_id) === String(sourceLanguageId)
+  );
 
+  const relations = palabra?.traduccionesOrigen || palabra?.traducciones_origen || [];
   relations.forEach((relation) => {
     const destination = relation.palabraDestino || relation.palabra_destino;
-    if (!destination) return;
+    if (!destination || destination.eliminado_en) return;
+    const destWordId = destination.palabra_id ?? destination.palabras_id ?? destination.id;
+    if (sourceWordId != null && destWordId != null && String(destWordId) === String(sourceWordId)) return;
+
     const idioma = findIdioma(
       idiomas,
       destination.idioma_id || destination.idiomas_id,
       destination.idioma
     );
     const destinationLanguageId = getIdiomaId(idioma);
-    const sourceLanguageId = palabra?.idioma_id ?? palabra?.idiomas_id ?? getIdiomaId(palabra?.idioma);
     const destinationDefinition = (destination.definiciones || []).find(
       (definition) => String(definition.idioma_definicion_id) === String(destinationLanguageId)
     );
     const legacyDestinationDefinition = (palabra?.definiciones || []).find(
       (definition) => String(definition.idioma_definicion_id) === String(destinationLanguageId)
     );
-    const sourceDefinition = (palabra?.definiciones || []).find(
-      (definition) => String(definition.idioma_definicion_id) === String(sourceLanguageId)
-    );
     const examples = (palabra?.ejemplos || []).filter((example) =>
       !example.idioma_significado_id || String(example.idioma_significado_id) === String(destinationLanguageId)
     );
     translations.push({
-      key: `translation-${relation.traduccion_palabra_id || relation.id}`,
+      key: `translation-${relation.traduccion_palabra_id || relation.id || destWordId || destination.termino}`,
+      direction: 'outgoing',
       termino: destination.termino,
-      definicion: destinationDefinition?.definicion || legacyDestinationDefinition?.definicion || getVisibleTranslationContext(relation.contexto),
+      fonetica: destination.transcripcion_fonetica || '',
+      definicion: destinationDefinition?.definicion || legacyDestinationDefinition?.definicion || getVisibleTranslationContext(relation.contexto, sourceTerm, destination.termino),
       definicionOrigen: sourceDefinition?.definicion || '',
       ejemplos: examples,
       idioma,
       estado: relation.estado,
       principal: relation.es_principal,
-      creadoPor: relation.creadoPor || relation.creado_por || palabra?.creadoPor || palabra?.creado_por || null,
-      creadoEn: relation.creado_en || palabra?.creado_en || null,
+      creadoPor: relation.creadoPor || relation.creado_por || destination.creadoPor || destination.creado_por || palabra?.creadoPor || palabra?.creado_por || null,
+      creadoEn: relation.creado_en || destination.creado_en || palabra?.creado_en || null,
+    });
+  });
+
+  const inverseRelations = palabra?.traduccionesDestino || palabra?.traducciones_destino || [];
+  inverseRelations.forEach((relation) => {
+    const origin = relation.palabraOrigen || relation.palabra_origen;
+    if (!origin || origin.eliminado_en) return;
+    const originWordId = origin.palabra_id ?? origin.palabras_id ?? origin.id;
+    if (sourceWordId != null && originWordId != null && String(originWordId) === String(sourceWordId)) return;
+
+    const idioma = findIdioma(
+      idiomas,
+      origin.idioma_id || origin.idiomas_id,
+      origin.idioma
+    );
+    const originLanguageId = getIdiomaId(idioma);
+    const originDefinition = (origin.definiciones || []).find(
+      (definition) => String(definition.idioma_definicion_id) === String(originLanguageId)
+    );
+    const legacyOriginDefinition = (palabra?.definiciones || []).find(
+      (definition) => String(definition.idioma_definicion_id) === String(originLanguageId)
+    );
+    const ownExamples = (palabra?.ejemplos || []).filter((example) =>
+      !example.idioma_significado_id || String(example.idioma_significado_id) === String(originLanguageId)
+    );
+    const examples = ownExamples.length
+      ? ownExamples
+      : (() => {
+          const matchingOrigin = (origin.ejemplos || []).filter(
+            (example) => !example.idioma_significado_id || (sourceLanguageId != null && String(example.idioma_significado_id) === String(sourceLanguageId))
+          );
+          return matchingOrigin.length ? matchingOrigin : (origin.ejemplos || []);
+        })();
+    translations.push({
+      key: `translation-inverse-${relation.traduccion_palabra_id || relation.id || originWordId || origin.termino}`,
+      direction: 'incoming',
+      termino: origin.termino,
+      fonetica: origin.transcripcion_fonetica || '',
+      definicion: originDefinition?.definicion || legacyOriginDefinition?.definicion || getVisibleTranslationContext(relation.contexto, sourceTerm, origin.termino),
+      definicionOrigen: sourceDefinition?.definicion || '',
+      ejemplos: examples,
+      idioma,
+      estado: relation.estado,
+      principal: relation.es_principal,
+      creadoPor: relation.creadoPor || relation.creado_por || origin.creadoPor || origin.creado_por || palabra?.creadoPor || palabra?.creado_por || null,
+      creadoEn: relation.creado_en || origin.creado_en || palabra?.creado_en || null,
     });
   });
 
@@ -86,7 +151,6 @@ export const getWordTranslations = (palabra, idiomas = []) => {
       definition.idioma_definicion_id,
       definition.idioma
     );
-    const sourceLanguageId = palabra?.idioma_id ?? palabra?.idiomas_id ?? getIdiomaId(palabra?.idioma);
     if (String(getIdiomaId(idioma)) === String(sourceLanguageId)) return;
     translations.push({
       key: `definition-${definition.definicion_id || definition.id || index}`,
@@ -101,12 +165,20 @@ export const getWordTranslations = (palabra, idiomas = []) => {
     });
   });
 
-  return translations.filter(
+  const deduped = translations.filter(
     (item, index, list) =>
       index === list.findIndex(
         (candidate) =>
           String(candidate.termino).toLocaleLowerCase() === String(item.termino).toLocaleLowerCase() &&
-          String(getIdiomaId(candidate.idioma)) === String(getIdiomaId(item.idioma))
+          String(getIdiomaId(candidate.idioma) ?? getIdiomaNombre(candidate.idioma, '')) === String(getIdiomaId(item.idioma) ?? getIdiomaNombre(item.idioma, ''))
       )
   );
+
+  return deduped.sort((a, b) => {
+    const primaryDiff = Number(b.principal === true) - Number(a.principal === true);
+    if (primaryDiff !== 0) return primaryDiff;
+    const langDiff = getIdiomaNombre(a.idioma, '').localeCompare(getIdiomaNombre(b.idioma, ''), 'es');
+    if (langDiff !== 0) return langDiff;
+    return String(a.termino || '').localeCompare(String(b.termino || ''), 'es');
+  });
 };

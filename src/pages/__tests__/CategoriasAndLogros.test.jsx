@@ -120,6 +120,8 @@ describe('Logros page (tarjetas, filtros y formulario modal)', () => {
 
     expect(await screen.findByText('Semilla del Saber')).toBeInTheDocument();
     expect(screen.getByText('Chasqui Aprendiz')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Exportar Excel/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /Exportar PDF/i })).toBeEnabled();
 
     await user.type(screen.getByLabelText(/Palabra clave/i), 'chasqui');
     expect(screen.queryByText('Semilla del Saber')).not.toBeInTheDocument();

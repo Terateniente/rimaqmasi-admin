@@ -1235,3 +1235,73 @@ button.rq-badge--button {
 button.rq-badge--button:hover {
   filter: brightness(1.1);
 }
+
+/* ── Móvil: filtros en 2 columnas y tablas como tarjetas ───────────
+   data-label lo rellena useStackedTableLabels desde el <thead>. */
+@media (max-width: 768px) {
+  .rq-main .rq-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px 10px;
+    margin-bottom: 16px;
+  }
+  .rq-main .rq-toolbar > :first-child,
+  .rq-main .rq-toolbar > :last-child:nth-child(even) { grid-column: 1 / -1; }
+  .rq-main .rq-filter { gap: 6px; }
+  .rq-main .rq-filter > label { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .rq-main .rq-table-card { overflow: visible; border: 0; background: transparent; box-shadow: none; }
+  .rq-main .rq-table-card .table-responsive-container { overflow: visible; }
+  .rq-main table.rq-table { min-width: 0; display: block; }
+  .rq-main .rq-table thead { display: none; }
+  .rq-main .rq-table tbody { display: flex; flex-direction: column; gap: 10px; }
+  .rq-main .rq-table tbody tr {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-level-1);
+  }
+  .rq-main .rq-table tbody tr:hover { background: var(--color-surface); }
+  .rq-main .rq-table td {
+    display: grid;
+    grid-template-columns: minmax(76px, 28%) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0;
+    border: 0;
+    white-space: normal;
+    text-align: left !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    font-size: 13.5px;
+  }
+  .rq-main .rq-table td + td { border-top: 1px solid color-mix(in srgb, var(--color-outline-variant) 60%, transparent); }
+  .rq-main .rq-table td::before {
+    content: attr(data-label);
+    color: var(--color-on-surface-variant);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .rq-main .rq-table td > * { min-width: 0; justify-self: start; }
+  .rq-main .rq-table td[data-label=''],
+  .rq-main .rq-table td[colspan],
+  .rq-main .rq-table td.rq-col-actions { display: block; }
+  .rq-main .rq-table td[data-label='']::before,
+  .rq-main .rq-table td[colspan]::before,
+  .rq-main .rq-table td.rq-col-actions::before { display: none; }
+  .rq-main .rq-table td.rq-col-actions { padding-top: 10px; text-align: right !important; }
+  .rq-main .rq-table td.rq-col-actions > div { display: flex; justify-content: flex-end; gap: 6px; }
+  .rq-main .rq-table td.rq-col-actions .rq-icon-btn { width: 40px; height: 40px; border: 1px solid var(--color-outline-variant); }
+  .rq-main .rq-table td:last-child:has(.rq-icon-btn):not(:has(input, select)) { display: flex; justify-content: flex-end; padding-top: 10px; }
+  .rq-main .rq-table td:last-child:has(.rq-icon-btn):not(:has(input, select))::before { display: none; }
+  .rq-main .rq-table td:last-child:has(.rq-icon-btn) > div { display: flex; justify-content: flex-end; gap: 6px; }
+  .rq-main .rq-table td:last-child .rq-icon-btn { width: 40px; height: 40px; border: 1px solid var(--color-outline-variant); }
+  .rq-main .rq-table td[colspan] { padding: 0; border: 0; }
+  .rq-main .rq-table tr:has(> td[colspan]) { padding: 0; }
+  .rq-main .rq-table .rq-truncate { white-space: normal; }
+  .rq-main .rq-table--plain-mobile thead { display: table-header-group; }
+}

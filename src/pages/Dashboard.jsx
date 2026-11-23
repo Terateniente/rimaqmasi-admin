@@ -1,4 +1,5 @@
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react';
+import { useStackedTableLabels } from '../hooks/useStackedTableLabels';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Menu, ChevronRight } from 'lucide-react';
 import { Sidebar, findNavTrail } from '../components/Sidebar';
@@ -58,6 +59,8 @@ export const Dashboard = () => {
     () => localStorage.getItem('rq_admin_sidebar_collapsed') === 'true'
   );
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const contentRef = useRef(null);
+  useStackedTableLabels(contentRef);
 
   useEffect(() => {
     localStorage.setItem('rq_admin_sidebar_collapsed', String(isSidebarCollapsed));
@@ -95,7 +98,7 @@ export const Dashboard = () => {
 
       <main id="admin-main-content" className="rq-main" tabIndex="-1">
         <Topbar onOpenMenu={() => setIsMobileMenuOpen(true)} isMenuOpen={isMobileMenuOpen} />
-        <div className="rq-content">
+        <div className="rq-content" ref={contentRef}>
           <Suspense fallback={<div><ModernPageSkeleton cards={4} /></div>}>
             <Outlet />
           </Suspense>

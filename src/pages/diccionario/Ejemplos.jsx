@@ -204,6 +204,9 @@ export const Ejemplos = () => {
                     disabled={!isCreate}
                     options={palabras.map((p) => ({ value: String(palabraId(p)), label: p.termino }))}
                     className="rimaq-select--full-width"
+                    searchable
+                    searchPlaceholder="Buscar palabra..."
+                    emptyText="No hay palabras coincidentes"
                   />
                 </div>
                 <div className="rq-field">

@@ -54,13 +54,55 @@ const nivelLabel = (c) => {
   return { A: `${nivel} - Básico`, B: `${nivel} - Intermedio`, C: `${nivel} - Avanzado` }[nivel[0]] || nivel;
 };
 
-const LessonIcon = ({ icon, color }) => {
-  if (!icon) return <span className="rq-tile rq-tile--sm" aria-hidden="true" style={{ width: 32, height: 32 }}><ImageIcon size={16} /></span>;
+const LessonIcon = ({ icon, color = DEFAULT_COLOR, title = '', onPreview }) => {
+  if (!icon) {
+    return (
+      <span
+        className="rq-tile rq-tile--sm"
+        aria-hidden="true"
+      >
+        <ImageIcon size={16} />
+      </span>
+    );
+  }
+
+  const isUploaded = isUploadedIcon(icon);
+  const src = isUploaded
+    ? resolveMediaUrl(icon)
+    : `https://api.iconify.design/${icon.replace(':', '/')}.svg?color=${encodeURIComponent(color || DEFAULT_COLOR)}`;
+
+  const imgEl = (
+    <img
+      src={src}
+      alt={title || ''}
+      crossOrigin={isUploaded ? 'anonymous' : undefined}
+      style={{ width: '100%', height: '100%', objectFit: isUploaded ? 'cover' : 'contain' }}
+    />
+  );
+
+  if (onPreview) {
+    return (
+      <button
+        type="button"
+        className="rq-thumb-zoom rq-tile rq-tile--sm"
+        onClick={() => onPreview({ src, alt: title || 'Icono de la lección' })}
+        aria-label={`Ampliar imagen de ${title || 'la lección'}`}
+        title={`Ampliar imagen de ${title || 'la lección'}`}
+      >
+        {imgEl}
+        <span className="rq-thumb-zoom__hint">
+          <ZoomIn size={14} />
+        </span>
+      </button>
+    );
+  }
+
   return (
-    <span className="rq-tile rq-tile--sm" aria-hidden="true" style={{ width: 32, height: 32, border: `2px solid ${color}` }}>
-      {isUploadedIcon(icon)
-        ? <img src={resolveMediaUrl(icon)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} crossOrigin="anonymous" />
-        : <img src={`https://api.iconify.design/${icon.replace(':', '/')}.svg?color=${encodeURIComponent(color)}`} alt="" width={18} height={18} />}
+    <span
+      className="rq-tile rq-tile--sm"
+      aria-hidden="true"
+    >
+      {imgEl}
     </span>
   );
 };
@@ -515,7 +557,12 @@ export const Lecciones = () => {
                       <td><span className="rq-badge">#{leccion.orden ?? leccion.orden_clasificacion}</span></td>
                       <td>
                         <div className="rq-inline" style={{ gap: 12 }}>
-                          <LessonIcon icon={iconOf(leccion)} color={color} />
+                          <LessonIcon
+                            icon={iconOf(leccion)}
+                            color={color}
+                            title={leccion.titulo}
+                            onPreview={setLightboxImage}
+                          />
                           <div className="rq-cell-stack">
                             <span className="rq-inline rq-strong">
                               <span className="rq-dot" style={{ backgroundColor: color }} title={`Color: ${color}`} />
@@ -671,19 +718,21 @@ export const Lecciones = () => {
                           <input id="leccion-image-upload" type="file" accept="image/*" disabled={uploadingImage} hidden onChange={handleImageUpload} />
                           <label htmlFor="leccion-image-upload" className="rq-upload-pill" style={{ flex: 1, minWidth: 0, cursor: uploadingImage ? 'wait' : 'pointer' }}>
                             <span className="rq-upload-pill__icon"><ImagePlus size={15} /></span>
-                            <span className={`rq-upload-pill__name${formIcon?.startsWith('/') ? ' rq-upload-pill__name--active' : ''}`}>
-                              {uploadingImage ? 'Subiendo...' : (formIcon?.startsWith('/') ? 'Imagen cargada' : 'Seleccionar imagen...')}
+                            <span className={`rq-upload-pill__name${isUploadedIcon(formIcon) ? ' rq-upload-pill__name--active' : ''}`}>
+                              {uploadingImage ? 'Subiendo...' : (isUploadedIcon(formIcon) ? 'Imagen cargada' : 'Seleccionar imagen...')}
                             </span>
-                            <span className="rq-upload-pill__badge">{formIcon?.startsWith('/') ? 'Cambiar' : 'Subir'}</span>
+                            <span className="rq-upload-pill__badge">{isUploadedIcon(formIcon) ? 'Cambiar' : 'Subir'}</span>
                           </label>
-                          {formIcon?.startsWith('/') && (
+                          {isUploadedIcon(formIcon) && (
                             <button
                               type="button"
                               className="rq-thumb-zoom rq-tile"
+                              style={{ border: watch('color') ? `2px solid ${watch('color')}` : undefined }}
                               onClick={() => setLightboxImage({ src: resolveMediaUrl(formIcon), alt: watch('titulo') || 'Vista previa de la lección' })}
                               aria-label="Ampliar imagen de la lección"
+                              title="Ampliar imagen de la lección"
                             >
-                              <img src={resolveMediaUrl(formIcon)} alt="" />
+                              <img src={resolveMediaUrl(formIcon)} alt="" crossOrigin="anonymous" />
                               <span className="rq-thumb-zoom__hint"><ZoomIn size={15} /></span>
                             </button>
                           )}
@@ -844,19 +893,39 @@ export const Lecciones = () => {
                   </div>
                   <div className="rq-stat-card"><DetailStat icon={AlignLeft} label="Preguntas creadas" value={`${viewing.preguntas?.length || 0} preguntas`} /></div>
                   <div className="rq-stat-card">
-                    {isUploadedIcon(viewingIcon) ? (
+                    {viewingIcon ? (
                       <div className="rq-stat">
                         <button
                           type="button"
                           className="rq-thumb-zoom rq-tile"
-                          style={{ width: 44, height: 44 }}
-                          onClick={() => setLightboxImage({ src: resolveMediaUrl(viewingIcon), alt: viewing.titulo })}
+                          style={{
+                            width: 44,
+                            height: 44,
+                            border: viewing.color ? `2px solid ${viewing.color}` : undefined,
+                          }}
+                          onClick={() => setLightboxImage({
+                            src: isUploadedIcon(viewingIcon)
+                              ? resolveMediaUrl(viewingIcon)
+                              : `https://api.iconify.design/${viewingIcon.replace(':', '/')}.svg?color=${encodeURIComponent(viewing.color || DEFAULT_COLOR)}`,
+                            alt: viewing.titulo,
+                          })}
                           aria-label={`Ampliar imagen de ${viewing.titulo}`}
+                          title={`Ampliar imagen de ${viewing.titulo}`}
                         >
-                          <img src={resolveMediaUrl(viewingIcon)} alt="" crossOrigin="anonymous" />
+                          <img
+                            src={isUploadedIcon(viewingIcon)
+                              ? resolveMediaUrl(viewingIcon)
+                              : `https://api.iconify.design/${viewingIcon.replace(':', '/')}.svg?color=${encodeURIComponent(viewing.color || DEFAULT_COLOR)}`}
+                            alt=""
+                            crossOrigin={isUploadedIcon(viewingIcon) ? 'anonymous' : undefined}
+                            style={{ width: '100%', height: '100%', objectFit: isUploadedIcon(viewingIcon) ? 'cover' : 'contain' }}
+                          />
                           <span className="rq-thumb-zoom__hint"><ZoomIn size={14} /></span>
                         </button>
-                        <div><span className="rq-overline">Imagen</span><span className="rq-stat__value">Personalizada</span></div>
+                        <div>
+                          <span className="rq-overline">Imagen</span>
+                          <span className="rq-stat__value">{isUploadedIcon(viewingIcon) ? 'Personalizada' : 'Icono'}</span>
+                        </div>
                       </div>
                     ) : (
                       <DetailStat icon={ImageIcon} label="Imagen" value="Por defecto" />

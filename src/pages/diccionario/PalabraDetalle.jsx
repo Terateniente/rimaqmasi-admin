@@ -247,9 +247,7 @@ export const PalabraDetalle = () => {
                 <span className="lang-chip"><Flag idioma={t.idioma} /> <span className="rq-muted" style={{ fontWeight: 700 }}>{getIdiomaNombre(t.idioma)}</span></span>
                 <span className="rq-overline" style={{ marginTop: 12 }}>Traducción</span>
                 <p className="word-translation__term">{t.termino}</p>
-                <p className="word-translation__meta" style={{ margin: 0 }}>
-                  Creada por <strong>{getUserDisplayName(t.creadoPor)}</strong>{t.creadoEn && <> · {formatDate(t.creadoEn)}</>}
-                </p>
+                {t.fonetica && <span className="rq-phonetic" style={{ marginTop: 8 }}>{/^\/.*\/$/.test(t.fonetica.trim()) ? t.fonetica.trim() : `/${t.fonetica.trim()}/`}</span>}
                 {t.ejemplos?.length > 0 && (
                   <div className="word-translation__meta">
                     <span className="rq-overline" style={{ marginBottom: 6 }}>Ejemplos de uso</span>

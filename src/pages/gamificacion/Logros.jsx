@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useForm } from 'react-hook-form';
 import { FastAverageColor } from 'fast-average-color';
-import { Search, Plus, Edit2, Trash2, Award, X, ImagePlus, Save, ZoomIn } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, Award, X, ImagePlus, Save, ZoomIn, FileDown, FileSpreadsheet } from 'lucide-react';
 import { getLogros, createLogro, updateLogro, deleteLogro } from '../../services/logroService';
 import { resolveMediaUrl } from '../../services/api';
 import { useObjectUrl } from '../../hooks/useObjectUrl';
 import { matchesSearch } from '../../utils/searchUtils';
+import { generateAnalyticsPdf } from '../../utils/analyticsPdf';
 import { DeleteConfirmationModal, ConfirmDialog } from '../../components/DeleteConfirmationModal';
 import { RimaqSelect } from '../../components/RimaqSelect';
 import { ImageLightboxModal } from '../../components/ImageLightboxModal';
@@ -108,6 +109,7 @@ export const Logros = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [metricaFilter, setMetricaFilter] = useState('__all__');
   const [xpFilter, setXpFilter] = useState('__all__');
+  const [exporting, setExporting] = useState('');
   const imageInputRef = useRef(null);
   const newImageUrl = useObjectUrl(imageFile);
 
@@ -203,12 +205,106 @@ export const Logros = () => {
   });
   const hasFilters = Boolean(searchTerm) || metricaFilter !== '__all__' || xpFilter !== '__all__';
 
+  const buildLogrosExportRows = () => filtered.map((logro) => ({
+    ID: String(logroId(logro) ?? ''),
+    Código: logro.codigo || `LOGRO-${logroId(logro) ?? ''}`,
+    Título: logro.titulo || '',
+    Descripción: logro.descripcion || '',
+    Métrica: METRICA_LABEL[logro.metrica_requerida] || logro.metrica_requerida || '',
+    'Valor requerido': Number(logro.valor_requerido ?? 0),
+    'XP recompensa': Number(logro.xp_recompensa ?? 0),
+    Estado: logro.activo === false ? 'Inactivo' : 'Activo',
+  }));
+
+  const handleExportExcel = async () => {
+    const rows = buildLogrosExportRows();
+    if (!rows.length) {
+      toast.error('No hay logros visibles para exportar');
+      return;
+    }
+    const toastId = toast.loading('Generando Excel de logros...');
+    setExporting('excel');
+    try {
+      const XLSX = await import('xlsx');
+      const summarySheet = XLSX.utils.aoa_to_sheet([
+        ['RIMAQMASI', 'Catálogo de logros e insignias'],
+        ['Generado', new Date().toLocaleString('es-PE')],
+        ['Registros exportados', rows.length],
+        ['Filtro de métrica', metricaFilter === '__all__' ? 'Todas las métricas' : (METRICA_LABEL[metricaFilter] || metricaFilter)],
+        ['Filtro de recompensa', xpFilter === '__all__' ? 'Todas las recompensas' : xpFilter],
+        ['Búsqueda', searchTerm.trim() || 'Sin filtro de texto'],
+      ]);
+      summarySheet['!cols'] = [{ wch: 24 }, { wch: 52 }];
+      const dataSheet = XLSX.utils.json_to_sheet(rows);
+      dataSheet['!cols'] = Object.keys(rows[0]).map((key) => ({
+        wch: Math.min(55, Math.max(key.length + 2, ...rows.map((row) => String(row[key] ?? '').length + 2))),
+      }));
+      dataSheet['!autofilter'] = { ref: dataSheet['!ref'] };
+      const workbook = XLSX.utils.book_new();
+      workbook.Props = { Title: 'Catálogo de logros e insignias', Author: 'RimaqMasi', CreatedDate: new Date() };
+      XLSX.utils.book_append_sheet(workbook, summarySheet, 'Resumen');
+      XLSX.utils.book_append_sheet(workbook, dataSheet, 'Logros');
+      const filename = `rimaqmasi-logros-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      XLSX.writeFile(workbook, filename, { compression: true });
+      toast.success('Excel descargado correctamente', { id: toastId });
+    } catch (error) {
+      console.error('Error al exportar logros a Excel:', error);
+      toast.error('No se pudo generar el Excel de logros', { id: toastId });
+    } finally {
+      setExporting('');
+    }
+  };
+
+  const handleExportPdf = async () => {
+    const rows = buildLogrosExportRows();
+    if (!rows.length) {
+      toast.error('No hay logros visibles para exportar');
+      return;
+    }
+    const toastId = toast.loading('Generando PDF de logros...');
+    setExporting('pdf');
+    try {
+      const filename = `rimaqmasi-logros-${new Date().toISOString().slice(0, 10)}`;
+      await generateAnalyticsPdf({
+        report: {
+          title: 'Catálogo de logros e insignias',
+          description: 'Medallas, métricas de desbloqueo y recompensas XP del sistema.',
+          scope: hasFilters ? 'Logros filtrados' : 'Catálogo completo',
+          periodSensitive: false,
+          summary: `${rows.length} ${rows.length === 1 ? 'logro exportado' : 'logros exportados'}`,
+          pdf_columns: ['Título', 'Descripción', 'Métrica', 'Valor requerido', 'XP recompensa', 'Estado'],
+        },
+        rows,
+        days: 30,
+        filename,
+      });
+      toast.success('PDF descargado correctamente', { id: toastId });
+    } catch (error) {
+      console.error('Error al exportar logros a PDF:', error);
+      toast.error('No se pudo generar el PDF de logros', { id: toastId });
+    } finally {
+      setExporting('');
+    }
+  };
+
   return (
     <div>
       <PageHeader
         title="Gestión de Logros"
         description="Administre las medallas y recompensas del sistema."
-        actions={<button type="button" className="rq-button rq-button--primary" onClick={() => openForm()}><Plus size={18} strokeWidth={2.5} /> Agregar Nuevo Logro</button>}
+        actions={(
+          <>
+            <button type="button" className="rq-button rq-button--outline" onClick={handleExportExcel} disabled={loading || Boolean(exporting)}>
+              <FileSpreadsheet size={18} strokeWidth={2.2} /> {exporting === 'excel' ? 'Generando...' : 'Exportar Excel'}
+            </button>
+            <button type="button" className="rq-button rq-button--outline" onClick={handleExportPdf} disabled={loading || Boolean(exporting)}>
+              <FileDown size={18} strokeWidth={2.2} /> {exporting === 'pdf' ? 'Generando...' : 'Exportar PDF'}
+            </button>
+            <button type="button" className="rq-button rq-button--primary" onClick={() => openForm()}>
+              <Plus size={18} strokeWidth={2.5} /> Agregar Nuevo Logro
+            </button>
+          </>
+        )}
       />
 
       <div className="rq-toolbar" style={{ gridTemplateColumns: 'minmax(240px, 2fr) repeat(2, minmax(200px, 1fr))' }}>
@@ -221,7 +317,17 @@ export const Logros = () => {
         </div>
         <div className="rq-filter">
           <label>Métrica</label>
-          <RimaqSelect ariaLabel="Filtrar por métrica requerida" value={metricaFilter} onValueChange={setMetricaFilter} options={[{ value: '__all__', label: 'Todas las métricas' }, ...METRICAS_LOGRO]} />
+          <RimaqSelect
+            ariaLabel="Filtrar por métrica requerida"
+            value={metricaFilter}
+            onValueChange={setMetricaFilter}
+            options={[{ value: '__all__', label: 'Todas las métricas' }, ...METRICAS_LOGRO]}
+            searchable
+            clearable
+            clearValue="__all__"
+            searchPlaceholder="Buscar métrica..."
+            emptyText="No hay métricas coincidentes"
+          />
         </div>
         <div className="rq-filter">
           <label>Recompensa</label>

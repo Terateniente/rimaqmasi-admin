@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -62,23 +62,67 @@ const readSavedContext = () => {
   }
 };
 
-/** Convierte las traducciones guardadas de una palabra en bloques del formulario. */
-const toTranslationBlocks = (palabra, sourceLanguageId) => (palabra.traduccionesOrigen || palabra.traducciones_origen || []).map((relation) => {
-  const destination = relation.palabraDestino || relation.palabra_destino;
-  const destId = destination?.idioma_id ?? destination?.idiomas_id ?? destination?.idioma?.idioma_id;
-  const sourceDef = (palabra.definiciones || []).find((d) => String(d.idioma_definicion_id) === String(sourceLanguageId));
-  const destDef = (destination?.definiciones || []).find((d) => String(d.idioma_definicion_id) === String(destId));
-  const example = (palabra.ejemplos || []).find((e) => !e.idioma_significado_id || String(e.idioma_significado_id) === String(destId));
-  return {
-    traduccion_palabra_id: relation.traduccion_palabra_id || relation.id,
-    idioma_definicion_id: String(destId || ''),
-    termino_traducido: destination?.termino || '',
-    definicion_origen: sourceDef?.definicion || '',
-    definicion_destino: destDef?.definicion || '',
-    ejemplo_texto: example?.texto_ejemplo || example?.ejemplo_texto || '',
-    traduccion_ejemplo: example?.texto_significado || example?.traduccion_ejemplo || '',
-  };
-});
+/** Convierte las traducciones guardadas (directas e inversas) de una palabra en bloques del formulario. */
+const toTranslationBlocks = (palabra, sourceLanguageId) => {
+  const blocks = [];
+  const seen = new Set();
+
+  (palabra.traduccionesOrigen || palabra.traducciones_origen || []).forEach((relation) => {
+    const destination = relation.palabraDestino || relation.palabra_destino;
+    if (!destination || destination.eliminado_en) return;
+    const destId = destination?.idioma_id ?? destination?.idiomas_id ?? destination?.idioma?.idioma_id;
+    const term = destination?.termino || '';
+    const dedupeKey = `${destId || ''}::${term.toLowerCase()}`;
+    if (seen.has(dedupeKey)) return;
+    seen.add(dedupeKey);
+
+    const sourceDef = (palabra.definiciones || []).find((d) => String(d.idioma_definicion_id) === String(sourceLanguageId));
+    const destDef = (destination?.definiciones || []).find((d) => String(d.idioma_definicion_id) === String(destId));
+    const example = (palabra.ejemplos || []).find((e) => !e.idioma_significado_id || String(e.idioma_significado_id) === String(destId));
+    blocks.push({
+      traduccion_palabra_id: relation.traduccion_palabra_id || relation.id,
+      idioma_definicion_id: String(destId || ''),
+      termino_traducido: term,
+      definicion_origen: sourceDef?.definicion || '',
+      definicion_destino: destDef?.definicion || '',
+      ejemplo_texto: example?.texto_ejemplo || example?.ejemplo_texto || '',
+      traduccion_ejemplo: example?.texto_significado || example?.traduccion_ejemplo || '',
+    });
+  });
+
+  (palabra.traduccionesDestino || palabra.traducciones_destino || []).forEach((relation) => {
+    const origin = relation.palabraOrigen || relation.palabra_origen;
+    if (!origin || origin.eliminado_en) return;
+    const destId = origin?.idioma_id ?? origin?.idiomas_id ?? origin?.idioma?.idioma_id;
+    const term = origin?.termino || '';
+    const dedupeKey = `${destId || ''}::${term.toLowerCase()}`;
+    if (seen.has(dedupeKey)) return;
+    seen.add(dedupeKey);
+
+    const sourceDef = (palabra.definiciones || []).find((d) => String(d.idioma_definicion_id) === String(sourceLanguageId));
+    const destDef = (origin?.definiciones || []).find((d) => String(d.idioma_definicion_id) === String(destId));
+    const ownExample = (palabra.ejemplos || []).find((e) => !e.idioma_significado_id || String(e.idioma_significado_id) === String(destId));
+    const originExample = !ownExample
+      ? ((origin?.ejemplos || []).find((e) => !e.idioma_significado_id || String(e.idioma_significado_id) === String(sourceLanguageId)) || origin?.ejemplos?.[0])
+      : null;
+
+    blocks.push({
+      traduccion_palabra_id: relation.traduccion_palabra_id || relation.id,
+      idioma_definicion_id: String(destId || ''),
+      termino_traducido: term,
+      definicion_origen: sourceDef?.definicion || '',
+      definicion_destino: destDef?.definicion || '',
+      ejemplo_texto: ownExample
+        ? (ownExample.texto_ejemplo || ownExample.ejemplo_texto || '')
+        : (originExample?.texto_significado || originExample?.traduccion_ejemplo || originExample?.texto_ejemplo || ''),
+      traduccion_ejemplo: ownExample
+        ? (ownExample.texto_significado || ownExample.traduccion_ejemplo || '')
+        : (originExample?.texto_ejemplo || originExample?.ejemplo_texto || originExample?.texto_significado || ''),
+    });
+  });
+
+  return blocks;
+};
 
 export const Palabras = () => {
   const navigate = useNavigate();
@@ -258,11 +302,25 @@ export const Palabras = () => {
     audioRef.current.play().catch(() => toast.error('No se pudo reproducir el audio'));
   };
 
+  const translationsMap = useMemo(() => {
+    const map = new Map();
+    palabras.forEach((p) => {
+      map.set(palabraId(p), getWordTranslations(p, idiomas));
+    });
+    return map;
+  }, [palabras, idiomas]);
+
   const filtered = palabras
-    .filter((p) => matchesSearch(p.termino, searchTerm)
-      && (!selectedCategoria || p.categorias?.some((c) => categoriaId(c) === String(selectedCategoria)))
-      && (!selectedIdioma || String(p.idioma_id ?? p.idiomas_id) === String(selectedIdioma))
-      && (!selectedEstado || String(p.estado) === String(selectedEstado)))
+    .filter((p) => {
+      const wordTranslations = translationsMap.get(palabraId(p)) || [];
+      const textOk = matchesSearch(p.termino, searchTerm)
+        || matchesSearch(p.transcripcion_fonetica, searchTerm)
+        || wordTranslations.some((t) => matchesSearch(t.termino, searchTerm));
+      return textOk
+        && (!selectedCategoria || p.categorias?.some((c) => categoriaId(c) === String(selectedCategoria)))
+        && (!selectedIdioma || String(p.idioma_id ?? p.idiomas_id) === String(selectedIdioma))
+        && (!selectedEstado || String(p.estado) === String(selectedEstado));
+    })
     .sort((a, b) => a.termino.localeCompare(b.termino));
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
   const visible = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
@@ -327,6 +385,11 @@ export const Palabras = () => {
             value={selectedIdioma || '__all__'}
             onValueChange={(val) => setSelectedIdioma(val === '__all__' ? '' : val)}
             options={[{ value: '__all__', label: 'Todos los idiomas' }, ...idiomas.map((i) => ({ value: idiomaKey(i), label: idiomaLabel(i) }))]}
+            searchable
+            clearable
+            clearValue="__all__"
+            searchPlaceholder="Buscar idioma..."
+            emptyText="No hay idiomas coincidentes"
           />
         </div>
         <div className="rq-filter">
@@ -345,6 +408,11 @@ export const Palabras = () => {
             value={selectedCategoria || '__all__'}
             onValueChange={(val) => setSelectedCategoria(val === '__all__' ? '' : val)}
             options={[{ value: '__all__', label: 'Todas las categorías' }, ...categorias.map((c) => ({ value: categoriaId(c), label: c.nombre }))]}
+            searchable
+            clearable
+            clearValue="__all__"
+            searchPlaceholder="Buscar categoría..."
+            emptyText="No hay categorías coincidentes"
           />
         </div>
       </div>
@@ -383,7 +451,7 @@ export const Palabras = () => {
                 visible.map((palabra) => {
                   const id = palabraId(palabra);
                   const estado = ESTADOS[palabra.estado];
-                  const traducciones = getWordTranslations(palabra, idiomas);
+                  const traducciones = translationsMap.get(id) || getWordTranslations(palabra, idiomas);
                   return (
                     <tr key={id}>
                       <td>
@@ -414,7 +482,6 @@ export const Palabras = () => {
                             <div className="rq-strong">{t.termino}</div>
                             <div className="word-translation__meta">
                               <LanguageChip idioma={t.idioma} compact />
-                              <div style={{ marginTop: 6 }}>Traducción creada por: <strong>{getUserDisplayName(t.creadoPor)}</strong></div>
                             </div>
                           </div>
                         ))}
@@ -425,7 +492,24 @@ export const Palabras = () => {
                           {palabra.creado_en && <span className="rq-muted">{new Intl.DateTimeFormat('es-PE').format(new Date(palabra.creado_en))}</span>}
                         </div>
                       </td>
-                      <td className="rq-muted">{palabra.transcripcion_fonetica || '—'}</td>
+                      <td>
+                        {(() => {
+                          const items = [
+                            palabra.transcripcion_fonetica && { key: 'own', text: palabra.transcripcion_fonetica, label: palabra.termino },
+                            ...traducciones.filter((t) => t.fonetica).map((t) => ({ key: t.key, text: t.fonetica, label: t.termino })),
+                          ].filter(Boolean);
+                          if (!items.length) return <span className="rq-muted">—</span>;
+                          return (
+                            <div className="rq-cell-stack" style={{ gap: 4 }}>
+                              {items.map((p) => (
+                                <span key={p.key} className="rq-phonetic" title={`Pronunciación de ${p.label}`}>
+                                  {/^\/.*\/$/.test(p.text.trim()) ? p.text.trim() : `/${p.text.trim()}/`}
+                                </span>
+                              ))}
+                            </div>
+                          );
+                        })()}
+                      </td>
                       <td>
                         {palabra.categorias?.length
                           ? <div className="rq-inline" style={{ flexWrap: 'wrap', gap: 4 }}>{palabra.categorias.map((c) => <span key={categoriaId(c)} className="rq-badge" style={{ textTransform: 'none', letterSpacing: 0 }}>{c.nombre}</span>)}</div>

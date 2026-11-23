@@ -10,16 +10,16 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--color-outline-variant);
+  border: 0;
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
 }
 
 .rq-notif__bell:hover { background: var(--color-surface-container); color: var(--color-on-surface); }
-.rq-notif__bell.is-open { background: var(--color-primary-container); color: var(--color-primary); border-color: transparent; }
+.rq-notif__bell.is-open { background: var(--color-primary-container); color: var(--color-primary); }
 .rq-notif__bell:focus-visible { outline: var(--focus-outline); outline-offset: 2px; }
 
 .rq-notif__badge {

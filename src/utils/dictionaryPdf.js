@@ -38,11 +38,15 @@ const getCategoriesList = (word) => {
 const getTranslations = (word, idiomas) => {
   const translations = getWordTranslations(word, idiomas);
   if (translations.length === 0) return '';
+  const sourceNorm = compactText(word?.termino, '').toLocaleLowerCase('es');
   return translations.map((translation, index) => {
     const languageName = getIdiomaNombre(translation.idioma, 'Idioma no indicado');
     const description = compactText(translation.definicion, '');
+    const descNorm = description.toLocaleLowerCase('es');
+    const targetNorm = compactText(translation.termino, '').toLocaleLowerCase('es');
     const context = description
-      && description.toLocaleLowerCase('es') !== translation.termino?.toLocaleLowerCase('es')
+      && descNorm !== targetNorm
+      && descNorm !== sourceNorm
       && !/^sin definici[oó]n$/iu.test(description)
       ? ` — ${description}`
       : '';

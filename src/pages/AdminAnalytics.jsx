@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react';
-import { Activity, BookOpen, CheckCircle2, Clock3, Download, FileBarChart, FileSpreadsheet, FileText, GraduationCap, Languages, RefreshCw, ShieldCheck, Target, UserPlus, Users, Info, ArrowRight, TrendingUp, ClipboardList, Type } from 'lucide-react';
-import { AreaChart, Area, BarChart as RechartsBarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { Activity, Award, BookOpen, CheckCircle2, Clock3, Download, FileBarChart, FileSpreadsheet, FileText, GraduationCap, Languages, RefreshCw, ShieldCheck, Target, UserPlus, Users, Info, ArrowRight, TrendingUp, ClipboardList, Type } from 'lucide-react';
+import { AreaChart, Area, BarChart as RechartsBarChart, Bar, LabelList, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { downloadCsv, getAdminAnalytics, getAdminExport } from '../services/analyticsService';
@@ -20,7 +20,6 @@ const RIMAQ_PALETTE = Object.freeze({
   orange: 'var(--color-senary)',
 });
 const CHART_COLORS = [RIMAQ_PALETTE.red, RIMAQ_PALETTE.yellow, RIMAQ_PALETTE.green, RIMAQ_PALETTE.blue, RIMAQ_PALETTE.purple, RIMAQ_PALETTE.orange];
-const CHART_TOOLTIP = { backgroundColor: 'var(--color-surface-elevated)', border: '1px solid var(--color-border-strong)', borderRadius: '12px', color: 'var(--color-on-surface)', boxShadow: 'var(--shadow-level-3)' };
 
 const formatNumber = value => new Intl.NumberFormat('es-PE', { maximumFractionDigits: 1 }).format(value || 0);
 const shortChartDateFormatter = new Intl.DateTimeFormat('es-PE', { day: '2-digit', month: 'short' });
@@ -107,6 +106,13 @@ const buildExportReport = (data, kind) => {
       summary: `${formatNumber(totals.palabras)} palabras analizadas`,
       periodSensitive: false,
       rows: distributionRows(distributions.palabras_estado, totals.palabras),
+    },
+    achievements: {
+      title: 'Logros e insignias',
+      description: 'Medallas, métricas requeridas, recompensas XP y desbloqueos estudiantiles.',
+      summary: `${formatNumber(totals.logros)} ${Number(totals.logros) === 1 ? 'logro registrado' : 'logros registrados'} · ${formatNumber(totals.logros_desbloqueados)} ${Number(totals.logros_desbloqueados) === 1 ? 'desbloqueo' : 'desbloqueos'}`,
+      periodSensitive: false,
+      rows: distributionRows(distributions.logros_metrica, totals.logros),
     },
     activity: {
       title: 'Registro detallado de actividad',
@@ -255,7 +261,7 @@ export const AdminAnalytics = ({ view = 'overview' }) => {
     setExporting(taskKey);
 
     try {
-      const detailKinds = ['users', 'courses', 'learning', 'enrollments', 'dictionary', 'activity'];
+      const detailKinds = ['users', 'courses', 'learning', 'enrollments', 'dictionary', 'achievements', 'activity'];
       const fallback = buildExportReport(data, kind);
       const detail = detailKinds.includes(kind) ? await getAdminExport(kind, days) : null;
       const report = detail ? { ...fallback, ...detail, rows: detail.rows || [] } : fallback;
@@ -294,6 +300,15 @@ export const AdminAnalytics = ({ view = 'overview' }) => {
         workbook.Props = { Title: report.title, Subject: report.description, Author: 'RimaqMasi', CreatedDate: new Date() };
         XLSX.utils.book_append_sheet(workbook, summarySheet, 'Resumen');
         XLSX.utils.book_append_sheet(workbook, dataSheet, 'Datos');
+        (report.extra_sheets || []).forEach((extra) => {
+          const extraRows = extra?.rows || [];
+          if (!extraRows.length) return;
+          const sheetName = String(extra.name || 'Detalle').replace(/[\\/?*[\]:]/g, '').slice(0, 31) || 'Detalle';
+          const extraSheet = XLSX.utils.json_to_sheet(extraRows);
+          extraSheet['!cols'] = worksheetWidths(extraRows);
+          extraSheet['!autofilter'] = { ref: extraSheet['!ref'] };
+          XLSX.utils.book_append_sheet(workbook, extraSheet, sheetName);
+        });
         XLSX.writeFile(workbook, `${filename}.xlsx`, { compression: true });
       } else if (format === 'pdf') {
         await generateAnalyticsPdf({ report, rows, days, filename, generatedBy: user });
@@ -520,7 +535,47 @@ const InfoTooltip = ({ text }) => {
   );
 };
 
+const NARROW_QUERY = '(max-width: 768px)';
+const useIsNarrow = () => {
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia?.(NARROW_QUERY).matches);
+  useEffect(() => {
+    const mq = window.matchMedia?.(NARROW_QUERY);
+    if (!mq) return undefined;
+    const onChange = () => setNarrow(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return Boolean(narrow);
+};
+
+const SERIES_LABELS = { intentos: 'Intentos', matriculas: 'Matrículas', respuestas: 'Respuestas', correctas: 'Correctas', usuarios: 'Usuarios', palabras: 'Palabras', retos: 'Retos' };
+const seriesLabel = key => SERIES_LABELS[key] || key.charAt(0).toUpperCase() + key.slice(1).replace('_', ' ');
+const formatShare = (value, total) => {
+  if (!total || !value) return '0%';
+  const share = (value / total) * 100;
+  return share < 1 ? '<1%' : `${Math.round(share)}%`;
+};
+
+const ChartTooltip = ({ active, payload, label, labelFormatter, valueKey }) => {
+  if (!active || !payload?.length) return null;
+  const heading = valueKey ? null : labelFormatter ? labelFormatter(label ?? payload[0]?.payload?.label) : (label ?? payload[0]?.payload?.label);
+  return (
+    <div className="chart-tooltip">
+      {heading ? <div className="chart-tooltip__title">{heading}</div> : null}
+      {payload.map(item => (
+        <div className="chart-tooltip__row" key={item.dataKey || item.name}>
+          <span className="chart-tooltip__dot" style={{ background: item.color || item.payload?.fill || item.stroke }} />
+          <span className="chart-tooltip__name">{valueKey ? item.payload?.label : item.name}</span>
+          <strong>{formatNumber(item.value)}</strong>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const HorizontalBarChart = ({ title, data, dataKey = "value", nameKey = "label", fill = "var(--color-primary)", colors, infoText = "Muestra el total registrado en cada categoría; una barra más larga representa una cantidad mayor." }) => {
+  const max = Math.max(1, ...data.map(item => Number(item[dataKey]) || 0));
+  const isNarrow = useIsNarrow();
   return (
     <article className="analytics-panel analytics-panel--fill">
       <div className="panel-title">
@@ -531,21 +586,15 @@ const HorizontalBarChart = ({ title, data, dataKey = "value", nameKey = "label",
       </div>
       <div className="analytics-chart analytics-chart--grow">
         <ResponsiveContainer>
-          <RechartsBarChart data={data} layout="vertical" margin={{ top: 0, right: 30, left: 30, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--color-surface-variant)" />
-            <XAxis type="number" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--color-on-surface-variant)' }} />
-            <YAxis dataKey={nameKey} type="category" axisLine={false} tickLine={false} tick={{ fontSize: 13, fill: 'var(--color-on-surface)', fontWeight: 500 }} width={120} />
-            <Tooltip
-              cursor={{ fill: 'color-mix(in srgb, var(--color-on-surface) 5%, transparent)' }}
-              contentStyle={CHART_TOOLTIP}
-              itemStyle={{ fontWeight: 700, color: 'var(--color-on-surface)' }}
-              labelStyle={{ display: 'none' }}
-              formatter={(value, name, props) => [value, props.payload[nameKey]]}
-            />
-            <Bar dataKey={dataKey} radius={[0, 8, 8, 0]} barSize={16} fill={fill}>
+          <RechartsBarChart data={data} layout="vertical" margin={{ top: 4, right: 44, left: 8, bottom: 4 }} barCategoryGap="28%">
+            <XAxis type="number" hide domain={[0, Math.ceil(max * 1.1)]} allowDecimals={false} />
+            <YAxis dataKey={nameKey} type="category" axisLine={false} tickLine={false} tick={{ fontSize: isNarrow ? 11.5 : 13, fill: 'var(--color-on-surface)', fontWeight: 600 }} width={isNarrow ? 92 : 130} />
+            <Tooltip cursor={false} content={<ChartTooltip valueKey />} />
+            <Bar dataKey={dataKey} radius={999} barSize={14} fill={fill} background={{ fill: 'var(--color-surface-container)', radius: 999 }} isAnimationActive animationDuration={700}>
               {colors && data.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
               ))}
+              <LabelList dataKey={dataKey} position="right" offset={10} formatter={formatNumber} style={{ fontSize: 13, fontWeight: 800, fill: 'var(--color-on-surface)' }} />
             </Bar>
           </RechartsBarChart>
         </ResponsiveContainer>
@@ -663,12 +712,19 @@ const HistoryTable = ({ items, onSeeAll }) => {
 
 const LineChart = ({ title, data, series }) => {
   const [period, setPeriod] = useState('Diario');
+  const gradientId = `grad-${useId().replace(/:/g, '')}`;
 
   const visible = useMemo(() => {
-    if (period === 'Diario') return data.slice(-30);
-    
+    // Las tendencias pueden no traer alguna serie (p. ej. palabras): se completa con 0
+    const rows = (data || []).map(row => {
+      const filled = { ...row };
+      series.forEach(([k]) => { filled[k] = Number(row[k]) || 0; });
+      return filled;
+    });
+    if (period === 'Diario') return rows.slice(-30);
+
     const grouped = {};
-    data.forEach(row => {
+    rows.forEach(row => {
       const parts = row.fecha.split('-');
       if (parts.length !== 3) return;
       const d = new Date(parts[0], parts[1] - 1, parts[2]);
@@ -713,16 +769,16 @@ const LineChart = ({ title, data, series }) => {
       </div>
       <div className="analytics-chart">
         <ResponsiveContainer>
-          <AreaChart data={visible} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+          <AreaChart data={visible} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
             <defs>
               {series.map(([key, color]) => (
-                <linearGradient key={`color${key}`} id={`color${key}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor={color} stopOpacity={0.4}/>
-                  <stop offset="95%" stopColor={color} stopOpacity={0}/>
+                <linearGradient key={key} id={`${gradientId}-${key}`} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={color} stopOpacity={0.28}/>
+                  <stop offset="100%" stopColor={color} stopOpacity={0}/>
                 </linearGradient>
               ))}
             </defs>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-surface-variant)" />
+            <CartesianGrid strokeDasharray="2 6" vertical={false} stroke="var(--color-outline-variant)" />
             <XAxis
               dataKey="fecha"
               axisLine={false}
@@ -734,11 +790,11 @@ const LineChart = ({ title, data, series }) => {
               interval="preserveStartEnd"
               padding={{ left: 10, right: 10 }}
             />
-            <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--color-on-surface-variant)' }} />
-            <Tooltip labelFormatter={value => formatChartDate(value, true)} contentStyle={CHART_TOOLTIP} itemStyle={{ fontWeight: 700, padding: '4px 0' }} labelStyle={{ color: 'var(--color-on-surface-variant)', marginBottom: '8px', fontWeight: 600 }} />
-            <Legend iconType="circle" wrapperStyle={{ fontSize: '13px', paddingTop: '16px', fontWeight: 600 }} />
+            <YAxis axisLine={false} tickLine={false} allowDecimals={false} domain={[0, dataMax => Math.max(4, Number.isFinite(dataMax) ? dataMax : 0)]} tick={{ fontSize: 12, fill: 'var(--color-on-surface-variant)' }} />
+            <Tooltip cursor={{ stroke: 'var(--color-outline)', strokeDasharray: '4 4' }} content={<ChartTooltip labelFormatter={value => formatChartDate(value, true)} />} />
+            <Legend verticalAlign="top" align="right" iconType="circle" iconSize={8} wrapperStyle={{ fontSize: '12.5px', paddingBottom: '10px', fontWeight: 600 }} />
             {series.map(([key, color]) => (
-              <Area key={key} type="monotone" dataKey={key} name={key.charAt(0).toUpperCase() + key.slice(1).replace('_', ' ')} stroke={color} strokeWidth={3} fillOpacity={1} fill={`url(#color${key})`} activeDot={{ r: 6, strokeWidth: 0 }} />
+              <Area key={key} type="monotone" dataKey={key} name={seriesLabel(key)} stroke={color} strokeWidth={2.5} fillOpacity={1} fill={`url(#${gradientId}-${key})`} dot={false} activeDot={{ r: 5, strokeWidth: 2, stroke: 'var(--color-surface)' }} />
             ))}
           </AreaChart>
         </ResponsiveContainer>
@@ -748,6 +804,7 @@ const LineChart = ({ title, data, series }) => {
 };
 
 const DonutChart = ({ title, data, total, infoText, colors = CHART_COLORS }) => {
+  const hasData = data.some(item => item.value > 0);
   return (
     <article className="analytics-panel analytics-panel--fill">
       <div className="panel-title">
@@ -758,18 +815,22 @@ const DonutChart = ({ title, data, total, infoText, colors = CHART_COLORS }) => 
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
-                data={data}
-                innerRadius={50}
-                outerRadius={70}
-                paddingAngle={2}
+                data={hasData ? data.filter(item => item.value > 0) : [{ label: 'Sin datos', value: 1 }]}
+                innerRadius={60}
+                outerRadius={80}
+                paddingAngle={hasData ? 3 : 0}
+                minAngle={hasData ? 10 : 0}
+                cornerRadius={4}
                 dataKey="value"
                 stroke="none"
+                startAngle={90}
+                endAngle={-270}
               >
-                {data.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
+                {(hasData ? data.filter(item => item.value > 0) : [{}]).map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={hasData ? colors[data.indexOf(entry) % colors.length] : 'var(--color-surface-container)'} />
                 ))}
               </Pie>
-              <Tooltip contentStyle={CHART_TOOLTIP} itemStyle={{ color: 'var(--color-on-surface)', fontWeight: 700 }} />
+              {hasData && <Tooltip content={<ChartTooltip valueKey />} wrapperStyle={{ zIndex: 20, outline: 'none' }} allowEscapeViewBox={{ x: true, y: true }} />}
             </PieChart>
           </ResponsiveContainer>
           <div className="donut-center-text">
@@ -783,8 +844,8 @@ const DonutChart = ({ title, data, total, infoText, colors = CHART_COLORS }) => 
             <div key={item.label} className="donut-legend-item">
               <span className="donut-legend-color" style={{ backgroundColor: colors[index % colors.length] }}></span>
               <span className="donut-legend-label">{item.label}</span>
-              <span className="donut-legend-value">{item.value}</span>
-              <span className="donut-legend-percent">{total > 0 ? Math.round((item.value / total) * 100) : 0}%</span>
+              <span className="donut-legend-value">{formatNumber(item.value)}</span>
+              <span className="donut-legend-percent">{formatShare(item.value, total)}</span>
             </div>
           ))}
         </div>
@@ -851,11 +912,11 @@ const ActivityTimeline = ({ items }) => {
 const ExportCenter = ({ data, onExport, exporting, isSuper }) => {
   const expectedRows = {
     users: data.totals.estudiantes || 0, courses: data.totals.cursos, learning: data.totals.respuestas || data.totals.intentos,
-    enrollments: data.totals.matriculas, dictionary: data.totals.palabras, activity: null,
+    enrollments: data.totals.matriculas, dictionary: data.totals.palabras, achievements: data.totals.logros ?? 0, activity: null,
   };
   const cards = [
     ['users', Users], ['courses', BookOpen], ['learning', TrendingUp],
-    ['enrollments', GraduationCap], ['dictionary', Languages], ['activity', ClipboardList],
+    ['enrollments', GraduationCap], ['dictionary', Languages], ['achievements', Award], ['activity', ClipboardList],
   ].filter(([key]) => key !== 'activity' || isSuper)
     .map(([key, Icon]) => ({ key, Icon, ...buildExportReport(data, key) }));
 

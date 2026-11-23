@@ -75,6 +75,20 @@
   background: var(--color-surface-container-low);
 }
 
+.rq-phonetic {
+  display: inline-block;
+  width: fit-content;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-secondary) 9%, transparent);
+  color: var(--color-secondary);
+  font-family: 'Noto Sans', 'Segoe UI', 'Lucida Sans Unicode', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
 .word-translation + .word-translation {
   margin-top: 8px;
 }

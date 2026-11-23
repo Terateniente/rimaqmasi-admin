@@ -105,6 +105,36 @@ export function createInitialState() {
             },
           },
         ],
+        traduccionesDestino: [],
+      },
+      {
+        palabra_id: 101,
+        id: 101,
+        idioma_id: 1,
+        termino: 'Familia',
+        transcripcion_fonetica: '',
+        dificultad: 1,
+        estado: 'publicado',
+        categoria_id: 1,
+        categoria: { categoria_id: 1, nombre: 'Familia y personas' },
+        categorias: [{ categoria_id: 1, nombre: 'Familia y personas' }],
+        idioma: { idioma_id: 1, nombre: 'Español', nombres: 'Español', codigo_iso: 'es' },
+        definiciones: [{ definicion_id: 2, idioma_definicion_id: 1, definicion: 'Familia' }],
+        ejemplos: [],
+        traduccionesOrigen: [],
+        traduccionesDestino: [
+          {
+            traduccion_palabra_id: 1,
+            palabraOrigen: {
+              palabra_id: 1,
+              idioma_id: 2,
+              termino: 'Ayllu',
+              idioma: { idioma_id: 2, nombre: 'Quechua', nombres: 'Quechua', codigo_iso: 'qu' },
+              definiciones: [{ definicion_id: 1, idioma_definicion_id: 2, definicion: 'Ayllu' }],
+              ejemplos: [{ ejemplo_id: 1, texto_ejemplo: 'Aylluywan tiyani.', texto_significado: 'Vivo con mi familia.', idioma_significado_id: 1 }],
+            },
+          },
+        ],
       },
     ],
     retos: [
@@ -426,6 +456,7 @@ export async function setupMockApi(page, options = {}) {
             respuestas: 20,
             correctas: 17,
             precision_global: 85,
+            logros: state.logros.length,
             logros_desbloqueados: 2,
           },
           distributions: {
@@ -433,6 +464,7 @@ export async function setupMockApi(page, options = {}) {
             cursos_estado: [{ key: 'activo', label: 'Activo', value: 1 }],
             palabras_estado: [{ key: 'publicado', label: 'Publicado', value: 1 }],
             retos_tipo: [{ key: 'opcion_multiple', label: 'Opción múltiple', value: 1 }],
+            logros_metrica: [{ key: 'lecciones_completadas', label: 'Lecciones completadas', value: state.logros.length }],
           },
           trends: [
             { fecha: '2026-11-17', usuarios: 1, matriculas: 1, intentos: 2, respuestas: 10, correctas: 9 },
@@ -441,7 +473,7 @@ export async function setupMockApi(page, options = {}) {
           recent_activity: [
             { tipo: 'usuario', titulo: 'Nuevo estudiante', detalle: 'Kusi Quispe', usuario: 'ADMI', fecha: nowIso() },
           ],
-          export_counts: { users: 1, courses: 1, learning: 2, enrollments: 1, dictionary: 1, activity: 1 },
+          export_counts: { users: 1, courses: 1, learning: 2, enrollments: 1, dictionary: state.palabras.length, achievements: state.logros.length, activity: 1 },
         },
       });
     }
@@ -453,6 +485,16 @@ export async function setupMockApi(page, options = {}) {
         learning: [{ Fecha: '18/11/2026', Intentos: 2, Respuestas: 10, Correctas: 8 }],
         enrollments: [{ ID: 1, Estudiante: 'Kusi Quispe', Curso: 'Quechua Sureño desde Español', Progreso: '50%' }],
         dictionary: [{ ID: 1, Termino: 'Ayllu', Traduccion: 'Familia', Estado: 'publicado' }],
+        achievements: state.logros.map((l) => ({
+          ID: String(l.logros_id),
+          Código: l.codigo || `LOGRO-${l.logros_id}`,
+          Título: l.titulo,
+          Métrica: 'Lecciones completadas',
+          'Valor requerido': l.valor_requerido,
+          'XP recompensa': l.xp_recompensa,
+          'Estudiantes desbloqueados': 2,
+          Estado: 'Activo',
+        })),
         activity: [{ Fecha: '18/11/2026', Modulo: 'Usuarios', Evento: 'Registro', Usuario: 'ADMI' }],
       };
       return json({ success: true, data: { dataset, rows: rowsByDataset[dataset] || rowsByDataset.users } });

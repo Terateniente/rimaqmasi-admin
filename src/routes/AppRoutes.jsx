@@ -12,7 +12,6 @@ const Unidades = page(() => import('../pages/academica/Unidades'), 'Unidades');
 const Sesiones = page(() => import('../pages/academica/Sesiones'), 'Sesiones');
 const Lecciones = page(() => import('../pages/academica/Lecciones'), 'Lecciones');
 const Matriculas = page(() => import('../pages/academica/Matriculas'), 'Matriculas');
-const SeedQuechua = page(() => import('../pages/academica/SeedQuechua'), 'SeedQuechua');
 const Logros = page(() => import('../pages/gamificacion/Logros'), 'Logros');
 const VidasRachas = page(() => import('../pages/gamificacion/VidasRachas'), 'VidasRachas');
 const Palabras = page(() => import('../pages/diccionario/Palabras'), 'Palabras');
@@ -45,7 +44,6 @@ export const AppRoutes = () => {
           <Route path="/recuperar-contrasena/nueva" element={<PasswordRecovery step="reset" />} />
         </Route>
 
-        <Route path="/academica/seed-quechua" element={<SeedQuechua />} />
 
         {/* Rutas Privadas (Layout Dashboard) */}
         <Route element={<ProtectedRoute />}>
