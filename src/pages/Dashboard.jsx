@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Menu, ChevronRight } from 'lucide-react';
 import { Sidebar, findNavTrail } from '../components/Sidebar';
 import { ModernPageSkeleton } from '../components/ModernPageSkeleton';
+import { NotificationsBell } from '../components/NotificationsBell';
 
 const MOBILE_QUERY = '(max-width: 768px)';
 
@@ -46,6 +47,7 @@ const Topbar = ({ onOpenMenu, isMenuOpen }) => {
           </ol>
         </nav>
       )}
+      <NotificationsBell />
     </header>
   );
 };
