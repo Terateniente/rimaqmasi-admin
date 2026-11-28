@@ -9,19 +9,24 @@ import { DeleteConfirmationModal } from '../../components/DeleteConfirmationModa
 import { RimaqSelect } from '../../components/RimaqSelect';
 import { PageHeader, EmptyState } from '../../components/PageKit';
 
-const ESTADO_TONE = { aprobado: 'success', rechazado: 'danger' };
+const ESTADOS = {
+  publicado: { label: 'Publicado', tone: 'success' },
+  revision: { label: 'En revisión', tone: 'warning' },
+  borrador: { label: 'Borrador', tone: 'neutral' },
+  archivado: { label: 'Archivado', tone: 'danger' },
+};
 const palabraId = (p) => p?.palabra_id || p?.palabras_id || p?.id;
 const definicionId = (d) => d?.definicion_id || d?.definiciones_palabra_id || d?.id;
 const ejemploId = (e) => e?.ejemplo_id || e?.ejemplos_palabra_id || e?.id;
 const ejemploTexto = (e) => e?.ejemplo_texto || e?.texto_ejemplo;
 const ejemploTraduccion = (e) => e?.traduccion_ejemplo || e?.texto_significado;
 
-/** Aplana palabra → definición → ejemplo en una sola lista. */
-const flattenEjemplos = (palabras) => palabras.flatMap((p) => (p.definiciones || []).flatMap((d) => (d.ejemplos || []).map((e) => ({
+/** Aplana palabra → ejemplos en una sola lista (en la API los ejemplos cuelgan de la palabra). */
+const flattenEjemplos = (palabras) => palabras.flatMap((p) => (p.ejemplos || []).map((e) => ({
   ...e,
+  palabra_id: palabraId(p),
   palabra_termino: p.termino,
-  definicion_id: definicionId(d),
-}))));
+})));
 
 export const Ejemplos = () => {
   const [palabras, setPalabras] = useState([]);
@@ -51,10 +56,9 @@ export const Ejemplos = () => {
   useEffect(() => { fetchData(); }, []);
 
   const openForm = (ejemplo = {}) => {
-    const word = palabras.find((p) => (p.definiciones || []).some((d) => String(definicionId(d)) === String(ejemplo.definicion_id)));
-    setSelectedPalabraId(word ? String(palabraId(word)) : '');
+    setSelectedPalabraId(String(ejemplo.palabra_id || ''));
     setAudioFile(null);
-    reset({ definicion_id: ejemplo.definicion_id || '', ejemplo_texto: ejemploTexto(ejemplo) || '', traduccion_ejemplo: ejemploTraduccion(ejemplo) || '' });
+    reset({ definicion_id: '', ejemplo_texto: ejemploTexto(ejemplo) || '', traduccion_ejemplo: ejemploTraduccion(ejemplo) || '' });
     setEditing(ejemplo);
   };
 
@@ -67,8 +71,8 @@ export const Ejemplos = () => {
       toast.success(isCreate ? 'Ejemplo creado' : 'Ejemplo actualizado', { id: toastId });
       setEditing(null);
       fetchData();
-    } catch {
-      toast.error('Error al guardar', { id: toastId });
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Error al guardar', { id: toastId });
     }
   };
 
@@ -86,14 +90,14 @@ export const Ejemplos = () => {
   };
 
   const toggleEstado = async (ej) => {
-    const nuevo = ej.estado === 'aprobado' ? 'rechazado' : 'aprobado';
-    const toastId = toast.loading(`Cambiando estado a ${nuevo}...`);
+    const nuevo = ej.estado === 'publicado' ? 'archivado' : 'publicado';
+    const toastId = toast.loading(`Cambiando estado a ${ESTADOS[nuevo].label.toLowerCase()}...`);
     try {
       await updateEjemploStatus(ejemploId(ej), nuevo);
       toast.success('Estado actualizado exitosamente', { id: toastId });
       fetchData();
-    } catch {
-      toast.error('Error al cambiar el estado', { id: toastId });
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Error al cambiar el estado', { id: toastId });
     }
   };
 
@@ -164,11 +168,11 @@ export const Ejemplos = () => {
                     <td>
                       <button
                         type="button"
-                        className={`rq-badge rq-badge--${ESTADO_TONE[ej.estado] || 'neutral'} rq-badge--button`}
+                        className={`rq-badge rq-badge--${ESTADOS[ej.estado]?.tone || 'neutral'} rq-badge--button`}
                         onClick={() => toggleEstado(ej)}
-                        title={ej.estado === 'aprobado' ? 'Marcar como rechazado' : 'Marcar como aprobado'}
+                        title={ej.estado === 'publicado' ? 'Archivar ejemplo' : 'Publicar ejemplo'}
                       >
-                        {ej.estado || 'pendiente'}
+                        {ESTADOS[ej.estado]?.label || ej.estado || 'Sin estado'}
                       </button>
                     </td>
                     <td className="rq-col-actions">
@@ -209,20 +213,22 @@ export const Ejemplos = () => {
                     emptyText="No hay palabras coincidentes"
                   />
                 </div>
-                <div className="rq-field">
-                  <span className="rq-field__label">Definición</span>
-                  <input type="hidden" {...register('definicion_id', { required: 'Selecciona una definición' })} />
-                  <RimaqSelect
-                    ariaLabel="Definición"
-                    value={String(watch('definicion_id') || '')}
-                    onValueChange={(val) => setValue('definicion_id', val, { shouldValidate: true })}
-                    placeholder="Seleccione definición..."
-                    disabled={!isCreate || !selectedPalabraId}
-                    options={availableDefs.map((d) => ({ value: String(definicionId(d)), label: d.definicion }))}
-                    className="rimaq-select--full-width"
-                  />
-                  {errors.definicion_id && <span className="rq-field__error">{errors.definicion_id.message}</span>}
-                </div>
+                <input type="hidden" {...register('definicion_id', { required: isCreate && 'Selecciona una definición' })} />
+                {isCreate && (
+                  <div className="rq-field">
+                    <span className="rq-field__label">Definición</span>
+                    <RimaqSelect
+                      ariaLabel="Definición"
+                      value={String(watch('definicion_id') || '')}
+                      onValueChange={(val) => setValue('definicion_id', val, { shouldValidate: true })}
+                      placeholder="Seleccione definición..."
+                      disabled={!selectedPalabraId}
+                      options={availableDefs.map((d) => ({ value: String(definicionId(d)), label: d.definicion }))}
+                      className="rimaq-select--full-width"
+                    />
+                    {errors.definicion_id && <span className="rq-field__error">{errors.definicion_id.message}</span>}
+                  </div>
+                )}
                 <div className="rq-field">
                   <label htmlFor="ejemplo-texto-input" className="rq-field__label">Ejemplo de texto</label>
                   <textarea id="ejemplo-texto-input" rows={2} {...register('ejemplo_texto', { required: 'Escribe el ejemplo' })} className={`rq-field__input rq-textarea${errors.ejemplo_texto ? ' rq-field__input--error' : ''}`} />

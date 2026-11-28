@@ -95,6 +95,7 @@ test.describe('Auditoría WCAG 2.2 AA (ADM-05)', () => {
     await page.locator('h1').first().waitFor({ state: 'visible' });
     await page.getByRole('button', { name: /Eliminar/i }).first().click();
     await expect(page.getByRole('alertdialog')).toBeVisible();
+    await page.waitForTimeout(450); // el contraste se mide con la animación de entrada terminada
     await runAxeAudit(page, 'DeleteConfirmationModal');
   });
 

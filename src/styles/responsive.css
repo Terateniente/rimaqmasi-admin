@@ -39,16 +39,18 @@
   display: none;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--color-outline-variant);
+  border: none;
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-on-surface);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
 }
 
-.rq-topbar__menu:hover { background: var(--color-surface-container); }
-.rq-topbar__menu:active { transform: scale(0.95); }
+@media (hover: hover) {
+  .rq-topbar__menu:hover { background: var(--color-surface-container); }
+}
+.rq-topbar__menu:active { transform: scale(0.95); background: var(--color-surface-container); }
 .rq-topbar__menu:focus-visible { outline: var(--focus-outline); outline-offset: 2px; }
 
 .rq-breadcrumb {

@@ -102,8 +102,8 @@ export const PalabraDetalle = () => {
       setIsAudioModalOpen(false);
       setAudioFile(null);
       fetchData();
-    } catch {
-      toast.error('Error al subir audio', { id: toastId });
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Error al subir audio', { id: toastId });
     }
   };
 

@@ -1,0 +1,452 @@
+# -*- coding: utf-8 -*-
+"""Vocabulario y datos por lección para generar el banco de preguntas.
+
+Categorías: n = sustantivo, a = adjetivo, v = verbo (infinitivo en -y),
+t = día, m = mes, p = lugar o nombre propio, num = número, x = frase o forma
+gramatical (solo admite plantillas generales).
+
+Escritura chanka; las lecciones 6 y 7 usan collao porque tratan de sus grafías.
+"""
+
+SESIONES = {
+    1: 'El quechua, origen y características', 2: 'Alfabeto del quechua sureño',
+    3: 'Vocabulario básico I', 4: 'Vocabulario básico II', 5: 'Palabra quechua',
+    6: 'Sustantivo quechua', 7: 'Género y número', 8: 'Adjetivo quechua',
+    9: 'Verbos I', 10: 'Verbos II',
+}
+
+# Sujeto de las frases con adjetivos (masculino en castellano para concordar)
+APOYO_DEFECTO = ('Kay allqu', 'Este perro')
+
+
+def L(id_, titulo, sesion, vocab, hechos=(), apoyo=APOYO_DEFECTO):
+    return {
+        'id': id_, 'titulo': titulo, 'sesion_id': sesion, 'sesion': SESIONES[sesion],
+        'vocab': [dict(q=q, es=es, cat=cat) for q, es, cat in vocab],
+        'hechos': [dict(p=p, ok=ok, mal=list(mal)) for p, ok, *mal in hechos],
+        'apoyo': apoyo,
+    }
+
+
+LECCIONES = [
+    L(1, 'El origen del quechua', 1, [
+        ('runa', 'persona', 'n'), ('simi', 'lengua; boca', 'n'), ('llaqta', 'pueblo', 'n'),
+        ('suyu', 'región', 'n'), ('ñan', 'camino', 'n'), ('urqu', 'cerro', 'n'),
+        ('mayu', 'río', 'n'), ('qucha', 'laguna', 'n'), ('pacha', 'mundo; tierra', 'n'),
+        ('inti', 'sol', 'n'), ('killa', 'luna', 'n'), ('Qusqu', 'Cusco', 'p'),
+    ], [
+        ('¿Cómo llaman sus hablantes a la lengua quechua?', 'Runa simi', 'Kastilla simi', 'Hatun simi', 'Inti simi'),
+        ('¿Qué significa «runa simi»?', 'La lengua de la gente', 'La lengua del sol', 'El camino del inca', 'La casa de la familia'),
+        ('¿Hace cuánto tiempo, aproximadamente, nació el quechua?', 'Más de 2 000 años', 'Unos 200 años', 'Unos 500 años', 'Menos de 100 años'),
+        ('¿En qué zona del Perú se originó el quechua?', 'Costa y sierra central', 'Selva norte', 'Altiplano boliviano', 'Costa norte de Chile'),
+        ('¿Qué cultura expandió el quechua antes de los incas?', 'Wari', 'Moche', 'Nasca', 'Paracas'),
+        ('¿Desde qué año el quechua es lengua oficial en el Perú?', '1975', '1821', '1950', '2000'),
+        ('¿En cuántas ramas principales dividen los lingüistas al quechua?', 'Dos: Quechua I y Quechua II', 'Una sola', 'Tres', 'Cinco'),
+        ('¿Qué variedad se habla en Apurímac, Ayacucho y Huancavelica?', 'Chanka', 'Collao', 'Ancashino', 'Kichwa'),
+        ('¿Qué variedad se habla en Cusco, Puno y Bolivia?', 'Collao', 'Chanka', 'Wanka', 'Kichwa'),
+        ('¿Cuántas personas hablan quechua hoy, aproximadamente?', 'Más de 8 millones', 'Unas 10 000', 'Unas 500 000', 'Más de 100 millones'),
+    ]),
+    L(2, 'Características del quechua', 1, [
+        ('wasi', 'casa', 'n'), ('wasikuna', 'casas', 'n'), ('wasiy', 'mi casa', 'n'),
+        ('wasipi', 'en la casa', 'x'), ('ñuqa', 'yo', 'x'), ('qam', 'tú', 'x'),
+        ('pay', 'él o ella', 'x'), ('ñuqanchik', 'nosotros (incluye a quien escucha)', 'x'),
+        ('ñuqayku', 'nosotros (sin quien escucha)', 'x'), ('qari', 'varón', 'n'),
+        ('warmi', 'mujer', 'n'), ('mikuy', 'comer', 'v'),
+    ], [
+        ('¿Qué tipo de lengua es el quechua?', 'Aglutinante', 'Tonal', 'Aislante', 'Sin sufijos'),
+        ('¿Cuál es el orden habitual de la oración quechua?', 'Sujeto · objeto · verbo', 'Sujeto · verbo · objeto', 'Verbo · sujeto · objeto', 'Verbo · objeto · sujeto'),
+        ('¿Cómo se trata a los artículos en quechua?', 'No existen artículos', 'Hay cuatro artículos', 'Solo existen «el» y «la»', 'Van al final de la palabra'),
+        ('¿Tiene género gramatical el quechua?', 'No, el sexo se indica con palabras como qari o warmi', 'Sí, masculino ‑o y femenino ‑a', 'Sí, tres géneros', 'Solo en los verbos'),
+        ('¿Qué significa «ñuqanchik»?', 'Nosotros, incluyendo a quien escucha', 'Nosotros, sin quien escucha', 'Ustedes', 'Ellos'),
+        ('¿Qué significa «ñuqayku»?', 'Nosotros, sin incluir a quien escucha', 'Nosotros, incluyendo a quien escucha', 'Tú y yo', 'Ellos'),
+        ('¿Qué indica el sufijo ‑mi?', 'Lo vi o lo sé con certeza', 'Me lo contaron', 'Quizás, tal vez', 'Es una pregunta'),
+        ('¿Qué indica el sufijo ‑si?', 'Me lo contaron', 'Lo vi con mis ojos', 'Quizás, tal vez', 'Es una orden'),
+        ('¿Qué significa «wasiykunapi»?', 'En mis casas', 'Mis casas', 'Hacia mi casa', 'Desde tu casa'),
+        ('¿Dónde va casi siempre el verbo en quechua?', 'Al final de la oración', 'Al inicio', 'Después del sujeto', 'No se usa verbo'),
+    ]),
+    L(3, 'Alfabeto quechua sureño', 2, [
+        ('wasi', 'casa', 'n'), ('mayu', 'río', 'n'), ('ñan', 'camino', 'n'),
+        ('llama', 'llama', 'n'), ('challwa', 'pez', 'n'), ('yaku', 'agua', 'n'),
+        ('qucha', 'laguna', 'n'), ('kiru', 'diente', 'n'), ('qiru', 'vaso de madera', 'n'),
+        ('rumi', 'piedra', 'n'), ('sara', 'maíz', 'n'), ('hatun', 'grande', 'a'),
+    ], [
+        ('¿En qué año se aprobó el alfabeto oficial del quechua sureño?', '1985', '1975', '1821', '2000'),
+        ('¿Cuántas vocales tiene el quechua?', 'Tres: a, i, u', 'Cinco: a, e, i, o, u', 'Cuatro: a, e, i, u', 'Dos: a, u'),
+        ('¿Cuántas letras tiene el alfabeto chanka?', '18', '28', '22', '15'),
+        ('¿Cuántas letras tiene el alfabeto collao?', '28', '18', '25', '30'),
+        ('¿En qué variedad existen las consonantes aspiradas y glotales?', 'Collao', 'Chanka', 'En ambas por igual', 'En ninguna'),
+        ('¿Cuál de estas letras NO pertenece al alfabeto quechua?', 'e', 'ñ', 'll', 'q'),
+        ('¿Cuál de estas grafías es glotal?', "t'", 'th', 't', 'll'),
+        ('¿Cuál de estas grafías es aspirada?', 'ph', "p'", 'p', 'ñ'),
+        ('¿Cuál letra solo aparece en préstamos del castellano?', 'b', 'w', 'y', 'q'),
+        ('¿Cuántas consonantes tiene el chanka?', '15', '25', '10', '20'),
+    ]),
+    L(4, 'Vocales del quechua (A, I y U)', 2, [
+        ('allin', 'bueno', 'a'), ('mama', 'madre', 'n'), ('inti', 'sol', 'n'),
+        ('iskay', 'dos', 'num'), ('uma', 'cabeza', 'n'), ('uchu', 'ají', 'n'),
+        ('qiru', 'vaso de madera', 'n'), ('qucha', 'laguna', 'n'), ('qullqi', 'plata', 'n'),
+        ('qillu', 'amarillo', 'a'), ('kiru', 'diente', 'n'), ('sinqa', 'nariz', 'n'),
+    ], [
+        ('¿Cómo se pronuncia «qucha» (laguna)?', 'qocha', 'qucha', 'kucha', 'quecha'),
+        ('¿Cómo se pronuncia «qiru» (vaso de madera)?', 'qero', 'kiru', 'qiro', 'quero'),
+        ('¿Cómo se pronuncia «qullqi» (plata)?', 'qollqe', 'qullqi', 'kolke', 'qollqi'),
+        ('¿Cómo se pronuncia «qillu» (amarillo)?', 'qellu', 'qillu', 'kellu', 'qillo'),
+        ('¿Qué letra hace que la i y la u suenen como e y o?', 'q', 'k', 'w', 'ch'),
+        ('¿Cómo se escribe correctamente la palabra que suena «qocha»?', 'qucha', 'qocha', 'kocha', 'qoucha'),
+        ('¿Cuántas vocales tiene el quechua?', 'Tres', 'Cinco', 'Cuatro', 'Seis'),
+        ('En «kiru» (diente), ¿cómo suena la i?', 'Como i', 'Como e', 'Como o', 'Como u'),
+        ('¿Qué vocales cambian de sonido junto a la q?', 'La i y la u', 'La a y la i', 'Solo la a', 'La a y la u'),
+        ('¿Por qué aparecen la e y la o en algunas palabras?', 'Por préstamos del castellano', 'Porque son vocales quechuas', 'Por la letra k', 'Por error de escritura'),
+    ]),
+    L(5, 'Grafías simples', 2, [
+        ('wasi', 'casa', 'n'), ('mayu', 'río', 'n'), ('tanta', 'pan', 'n'),
+        ('kuchi', 'cerdo', 'n'), ('puñuy', 'dormir', 'v'), ('llama', 'llama', 'n'),
+        ('kiru', 'diente', 'n'), ('qiru', 'vaso de madera', 'n'), ('chaki', 'pie', 'n'),
+        ('maki', 'mano', 'n'), ('sara', 'maíz', 'n'), ('ñan', 'camino', 'n'),
+    ], [
+        ('¿Qué diferencia a la k de la q?', 'La q se pronuncia más atrás, en la garganta', 'Son iguales', 'La k es aspirada', 'La q es glotal'),
+        ('¿Cómo se pronuncian las grafías simples?', 'Suaves, sin aire extra ni golpe de garganta', 'Con un soplo de aire', 'Con un golpe de garganta', 'Siempre al final'),
+        ('¿En qué variedad son la base las grafías simples?', 'Chanka', 'Collao', 'Kichwa', 'En ninguna'),
+        ('¿Cuál es una grafía simple?', 'ch', 'chh', "ch'", 'ph'),
+        ('¿Qué palabra usa solo grafías simples?', 'wasi', 'phuyu', "t'ika", 'khuchi'),
+        ('¿Qué puede pasar si cambias k por q en una palabra?', 'Cambia su significado', 'Nada', 'Se vuelve plural', 'Se vuelve verbo'),
+    ]),
+    L(6, 'Grafías aspiradas', 2, [
+        ('phuyu', 'nube', 'n'), ('khuchi', 'cerdo', 'n'), ('qhapaq', 'poderoso, noble', 'a'),
+        ('thanta', 'trapo viejo', 'n'), ('chhalla', 'hoja seca del maíz', 'n'), ('phiña', 'bravo, enojado', 'a'),
+        ('khipu', 'quipu', 'n'), ('mikhuy', 'comer', 'v'), ('qhari', 'varón', 'n'),
+        ('qhatu', 'mercado', 'n'), ('phaway', 'volar, correr', 'v'), ('phuchka', 'huso para hilar', 'n'),
+    ], [
+        ('¿Cuáles son las grafías aspiradas?', 'chh, kh, ph, qh, th', "ch', k', p', q', t'", 'b, d, g, f, v', 'ch, k, p, q, t'),
+        ('¿Cómo se marca una consonante aspirada?', 'Agregando una h', 'Con un apóstrofo', 'Con una tilde', 'Duplicando la letra'),
+        ('¿En qué variedad se usan las aspiradas?', 'Collao', 'Chanka', 'Kichwa', 'En todas por igual'),
+        ('En collao, ¿qué significa «thanta»?', 'Trapo viejo', 'Pan', 'Reunión', 'Flor'),
+        ('¿Qué se siente al pronunciar ph o th?', 'Un soplo de aire', 'Un golpe de garganta', 'Nada especial', 'Una vibración nasal'),
+        ('¿Qué palabra tiene una consonante aspirada?', 'phuyu', 'puyu', "p'acha", 'pacha'),
+    ]),
+    L(7, 'Grafías glotales', 2, [
+        ("t'ika", 'flor', 'n'), ("p'acha", 'ropa', 'n'), ("ch'aki", 'seco', 'a'),
+        ("q'illu", 'amarillo', 'a'), ("k'aspi", 'palo', 'n'), ("t'anta", 'pan', 'n'),
+        ("q'umir", 'verde', 'a'), ("k'anchay", 'alumbrar', 'v'), ("ch'uspa", 'bolsita tejida', 'n'),
+        ("p'unchay", 'día', 'n'), ("q'ipi", 'carga, bulto', 'n'), ("t'impuy", 'hervir', 'v'),
+    ], [
+        ('¿Cómo se marcan las consonantes glotales?', "Con un apóstrofo (')", 'Con una h', 'Con una tilde', 'Con doble letra'),
+        ('¿Cuáles son las grafías glotales?', "ch', k', p', q', t'", 'chh, kh, ph, qh, th', 'ch, k, p, q, t', 'b, d, g, f, v'),
+        ('¿Cómo se pronuncian las glotales?', 'Cerrando la garganta y soltando con un golpe', 'Con un soplo de aire', 'Muy suave', 'Por la nariz'),
+        ('¿En qué variedad se usan las glotales?', 'Collao', 'Chanka', 'Kichwa', 'En ninguna'),
+        ("¿Cómo se escribe «t'ika» en chanka?", 'tika', "t'ika", 'thika', 'tiqa'),
+        ("En Cusco, ¿qué significa «t'anta»?", 'Pan', 'Trapo viejo', 'Reunión', 'Flor'),
+    ]),
+    L(8, 'Familia', 3, [
+        ('tayta', 'padre', 'n'), ('mama', 'madre', 'n'), ('churi', 'hijo (lo dice el padre)', 'n'),
+        ('ususi', 'hija (lo dice el padre)', 'n'), ('wawa', 'bebé; hijo de la madre', 'n'),
+        ('wawqi', 'hermano (lo dice un varón)', 'n'), ('pana', 'hermana (lo dice un varón)', 'n'),
+        ('turi', 'hermano (lo dice una mujer)', 'n'), ('ñaña', 'hermana (lo dice una mujer)', 'n'),
+        ('ayllu', 'familia; comunidad', 'n'), ('hatun tayta', 'abuelo', 'n'), ('hatun mama', 'abuela', 'n'),
+    ]),
+    L(9, 'Animales', 3, [
+        ('allqu', 'perro', 'n'), ('misi', 'gato', 'n'), ('wallpa', 'gallina', 'n'),
+        ('quwi', 'cuy', 'n'), ('paqucha', 'alpaca', 'n'), ('kuntur', 'cóndor', 'n'),
+        ('atuq', 'zorro', 'n'), ('añas', 'zorrino', 'n'), ('challwa', 'pez', 'n'),
+        ('uturunku', 'jaguar', 'n'), ('waka', 'vaca', 'n'), ('llama', 'llama', 'n'),
+    ]),
+    L(10, 'Plantas', 3, [
+        ('sacha', 'árbol', 'n'), ('tika', 'flor', 'n'), ('qura', 'hierba', 'n'),
+        ('ichu', 'paja de la puna', 'n'), ('sara', 'maíz', 'n'), ('kinwa', 'quinua', 'n'),
+        ('muña', 'menta andina', 'n'), ('qiwña', 'queñua', 'n'), ('ruru', 'fruto', 'n'),
+        ('rapi', 'hoja', 'n'), ('sapi', 'raíz', 'n'),
+    ]),
+    L(11, 'Números', 3, [
+        ('huk', 'uno', 'num'), ('iskay', 'dos', 'num'), ('kimsa', 'tres', 'num'),
+        ('tawa', 'cuatro', 'num'), ('pichqa', 'cinco', 'num'), ('suqta', 'seis', 'num'),
+        ('qanchis', 'siete', 'num'), ('pusaq', 'ocho', 'num'), ('isqun', 'nueve', 'num'),
+        ('chunka', 'diez', 'num'), ('pachak', 'cien', 'num'), ('waranqa', 'mil', 'num'),
+    ]),
+    L(12, 'Colores', 3, [
+        ('puka', 'rojo', 'a'), ('qillu', 'amarillo', 'a'), ('qumir', 'verde', 'a'),
+        ('anqas', 'azul', 'a'), ('yana', 'negro', 'a'), ('yuraq', 'blanco', 'a'),
+        ('uqi', 'gris', 'a'), ('kulli', 'morado', 'a'), ('chumpi', 'marrón', 'a'),
+        ('llimpi', 'color', 'n'),
+    ], apoyo=('Kay qiru', 'Este vaso')),
+    L(13, 'Fenómenos naturales', 3, [
+        ('inti', 'sol', 'n'), ('killa', 'luna', 'n'), ('para', 'lluvia', 'n'),
+        ('riti', 'nieve', 'n'), ('chikchi', 'granizo', 'n'), ('wayra', 'viento', 'n'),
+        ('illapa', 'rayo', 'n'), ('puyu', 'nube', 'n'), ('kuychi', 'arco iris', 'n'),
+        ('quyllur', 'estrella', 'n'), ('chiri', 'frío', 'a'), ('rupay', 'calor', 'n'),
+    ], apoyo=('Kay punchaw', 'Este día')),
+    L(14, 'Alimentos', 4, [
+        ('sara', 'maíz', 'n'), ('kinwa', 'quinua', 'n'), ('aycha', 'carne', 'n'),
+        ('yaku', 'agua', 'n'), ('tanta', 'pan', 'n'), ('uchu', 'ají', 'n'),
+        ('kachi', 'sal', 'n'), ('runtu', 'huevo', 'n'), ('chuñu', 'papa deshidratada', 'n'),
+        ('charki', 'carne seca', 'n'), ('kamcha', 'maíz tostado', 'n'), ('api', 'mazamorra', 'n'),
+        ('mikuna', 'comida', 'n'),
+    ]),
+    L(15, 'Metales', 4, [
+        ('quri', 'oro', 'n'), ('qullqi', 'plata; dinero', 'n'), ('anta', 'cobre', 'n'),
+        ('titi', 'plomo', 'n'), ('killay', 'hierro', 'n'), ('rumi', 'piedra', 'n'),
+        ('qaqa', 'peña, roca', 'n'), ('allpa', 'tierra', 'n'), ('tupu', 'prendedor', 'n'),
+        ('qullqiyuq', 'que tiene dinero', 'a'), ('quriyuq', 'que tiene oro', 'a'),
+    ], apoyo=('Chay wayna', 'Ese joven')),
+    L(16, 'El cuerpo', 4, [
+        ('uma', 'cabeza', 'n'), ('chukcha', 'cabello', 'n'), ('ñawi', 'ojo', 'n'),
+        ('rinri', 'oreja', 'n'), ('sinqa', 'nariz', 'n'), ('simi', 'boca', 'n'),
+        ('kiru', 'diente', 'n'), ('qallu', 'lengua (órgano)', 'n'), ('kunka', 'cuello', 'n'),
+        ('maki', 'mano', 'n'), ('chaki', 'pie', 'n'), ('wiksa', 'barriga', 'n'),
+        ('sunqu', 'corazón', 'n'),
+    ]),
+    L(17, 'Objetos', 4, [
+        ('manka', 'olla', 'n'), ('qiru', 'vaso de madera', 'n'), ('kuchuna', 'cuchillo', 'n'),
+        ('tiyana', 'asiento', 'n'), ('puñuna', 'cama', 'n'), ('punku', 'puerta', 'n'),
+        ('pacha', 'ropa', 'n'), ('qillqana', 'lápiz', 'n'), ('kipu', 'quipu', 'n'),
+        ('mati', 'mate, taza de calabaza', 'n'), ('wislla', 'cucharón', 'n'),
+    ]),
+    L(18, 'Días de la semana', 4, [
+        ('Killachaw', 'lunes', 't'), ('Atipachaw', 'martes', 't'), ('Quyllurchaw', 'miércoles', 't'),
+        ('Illapachaw', 'jueves', 't'), ('Chaskachaw', 'viernes', 't'), ('Kuychichaw', 'sábado', 't'),
+        ('Intichaw', 'domingo', 't'), ('punchaw', 'día', 'n'), ('kunan', 'hoy, ahora', 'x'),
+        ('paqarin', 'mañana', 'x'), ('qayna punchaw', 'ayer', 'x'),
+    ]),
+    L(19, 'Meses del año', 4, [
+        ('Qulla Puquy', 'enero', 'm'), ('Hatun Puquy', 'febrero', 'm'), ('Pawqar Waray', 'marzo', 'm'),
+        ('Ayriway', 'abril', 'm'), ('Aymuray', 'mayo', 'm'), ('Inti Raymi', 'junio', 'm'),
+        ('Anta Situwa', 'julio', 'm'), ('Qhapaq Situwa', 'agosto', 'm'), ('Quya Raymi', 'septiembre', 'm'),
+        ('Uma Raymi', 'octubre', 'm'), ('Aya Marqay', 'noviembre', 'm'), ('Qhapaq Raymi', 'diciembre', 'm'),
+    ]),
+    L(20, 'Palabras simples', 5, [
+        ('wasi', 'casa', 'n'), ('mayu', 'río', 'n'), ('rumi', 'piedra', 'n'),
+        ('yaku', 'agua', 'n'), ('sara', 'maíz', 'n'), ('runa', 'persona', 'n'),
+        ('allqu', 'perro', 'n'), ('inti', 'sol', 'n'), ('wasiy', 'mi casa', 'x'),
+        ('wasikuna', 'casas', 'x'), ('wasipi', 'en la casa', 'x'),
+    ], [
+        ('¿Qué es una palabra simple?', 'Una raíz con sentido propio, sin sufijos', 'Una palabra con muchos sufijos', 'Dos palabras unidas', 'Un verbo conjugado'),
+        ('¿Cuál de estas es una palabra simple?', 'rumi', 'rumikuna', 'wasiypi', 'mayuman'),
+        ('¿Cuál de estas NO es una palabra simple?', 'wasikuna', 'wasi', 'mayu', 'yaku'),
+        ('¿Qué palabra se forma a partir de «wasi» para decir «mi casa»?', 'wasiy', 'wasikuna', 'wasipi', 'wasiman'),
+        ('¿Qué se aprende primero según la lección?', 'La palabra simple', 'Los sufijos', 'Las oraciones largas', 'Los verbos conjugados'),
+    ]),
+    L(21, 'Sílaba', 5, [
+        ('tanta', 'pan', 'n'), ('punku', 'puerta', 'n'), ('allin', 'bueno', 'a'),
+        ('inti', 'sol', 'n'), ('mama', 'madre', 'n'), ('wasi', 'casa', 'n'),
+        ('chukcha', 'cabello', 'n'), ('wasikuna', 'casas', 'n'), ('kurus', 'cruz', 'n'),
+        ('palatu', 'plato', 'n'), ('qillqana', 'lápiz', 'n'), ('Pachamama', 'Madre Tierra', 'p'),
+    ], [
+        ('¿Qué tiene siempre el centro de una sílaba quechua?', 'Una vocal', 'Dos consonantes', 'La letra q', 'Un apóstrofo'),
+        ('¿Cómo se separa «tanta» en sílabas?', 'tan‑ta', 'ta‑nta', 't‑anta', 'tant‑a'),
+        ('¿Qué tipo de sílaba es «ma» en «mama»?', 'CV', 'VC', 'CVC', 'V'),
+        ('¿Qué tipo de sílaba es «pun» en «punku»?', 'CVC', 'CV', 'VC', 'V'),
+        ('¿En qué sílaba cae normalmente el acento?', 'En la penúltima', 'En la última', 'En la primera', 'No hay acento'),
+        ('¿Por qué «cruz» se dice «kurus» en quechua?', 'Ninguna sílaba empieza con dos consonantes', 'Porque no existe la k', 'Por la vocal e', 'Por error'),
+        ('Al agregar sufijos, ¿qué pasa con el acento?', 'Se mueve para seguir en la penúltima', 'Se queda en la primera', 'Desaparece', 'Pasa a la última'),
+    ]),
+    L(22, 'Raíz', 5, [
+        ('runa', 'persona', 'n'), ('wasi', 'casa', 'n'), ('allqu', 'perro', 'n'),
+        ('mikuy', 'comer', 'v'), ('rimay', 'hablar', 'v'), ('puñuy', 'dormir', 'v'),
+        ('yachay', 'saber', 'v'), ('rimani', 'yo hablo', 'x'), ('mikuni', 'yo como', 'x'),
+        ('rimachkani', 'estoy hablando', 'x'), ('puñuni', 'yo duermo', 'x'),
+    ], [
+        ('¿Qué lleva la raíz de una palabra?', 'El significado principal', 'Solo el plural', 'Solo la persona', 'El tiempo verbal'),
+        ('¿La raíz cambia al agregar sufijos?', 'No, nunca cambia', 'Sí, siempre cambia', 'Solo en plural', 'Solo en los verbos'),
+        ('¿Cuál es la raíz de «rimachkani»?', 'rima‑', '‑chka', '‑ni', 'rimach‑'),
+        ('¿Qué necesitan siempre las raíces verbales?', 'Un sufijo', 'Un artículo', 'Otra raíz', 'Una tilde'),
+        ('¿Qué significa el sufijo ‑chka en «rimachkani»?', 'Acción en curso (progresivo)', 'Pasado', 'Plural', 'Posesión'),
+        ('¿Dónde se ubica la raíz en la palabra?', 'Al inicio', 'Al final', 'En el medio siempre', 'Separada de la palabra'),
+    ]),
+    L(23, 'Sufijos', 5, [
+        ('wasikuna', 'casas', 'x'), ('wasiy', 'mi casa', 'x'), ('wasiyki', 'tu casa', 'x'),
+        ('wasin', 'su casa', 'x'), ('wasipi', 'en la casa', 'x'), ('wasiman', 'hacia la casa', 'x'),
+        ('wasimanta', 'desde la casa', 'x'), ('mamaywan', 'con mi madre', 'x'), ('rimani', 'yo hablo', 'x'),
+        ('rimanki', 'tú hablas', 'x'), ('rimachkan', 'está hablando', 'x'), ('rimarqani', 'hablé', 'x'),
+    ], [
+        ('¿Qué sufijo forma el plural?', '‑kuna', '‑pi', '‑man', '‑wan'),
+        ('¿Qué sufijo significa «en»?', '‑pi', '‑man', '‑manta', '‑kuna'),
+        ('¿Qué sufijo significa «hacia»?', '‑man', '‑pi', '‑wan', '‑pa'),
+        ('¿Qué sufijo significa «desde»?', '‑manta', '‑man', '‑pi', '‑kuna'),
+        ('¿Qué sufijo significa «con»?', '‑wan', '‑pa', '‑pi', '‑ni'),
+        ('¿Qué sufijo verbal marca el pasado?', '‑rqa', '‑chka', '‑ni', '‑kuna'),
+        ('¿Qué significa «wasiykunaman»?', 'Hacia mis casas', 'En mi casa', 'Desde tus casas', 'Con mi casa'),
+        ('¿Qué indica el sufijo independiente ‑chu?', 'Una pregunta o negación', 'Certeza', 'Plural', 'Lugar'),
+    ]),
+    L(24, 'Palabras compuestas', 5, [
+        ('Pachamama', 'Madre Tierra', 'p'), ('Mamaqucha', 'mar', 'n'), ('hatun tayta', 'abuelo', 'n'),
+        ('hatun mama', 'abuela', 'n'), ('Inti Raymi', 'Fiesta del Sol', 'p'), ('Tawantinsuyu', 'las cuatro regiones unidas', 'p'),
+        ('yana uma', 'cabeza negra', 'x'), ('pacha', 'mundo', 'n'), ('qucha', 'laguna', 'n'),
+        ('raymi', 'fiesta', 'n'), ('suyu', 'región', 'n'), ('hatun', 'grande', 'a'),
+    ], [
+        ('¿Qué es una palabra compuesta?', 'Dos palabras unidas que nombran algo nuevo', 'Una raíz sin sufijos', 'Un verbo en pasado', 'Una palabra prestada'),
+        ('¿De qué palabras se forma «Pachamama»?', 'pacha (mundo) + mama (madre)', 'pacha (ropa) + mama (agua)', 'pacha + amaru', 'paqcha + mama'),
+        ('¿Qué significa «Mamaqucha»?', 'Mar', 'Laguna pequeña', 'Madre del río', 'Lluvia'),
+        ('En una palabra compuesta, ¿qué hace la primera palabra?', 'Describe a la segunda', 'Indica el plural', 'Es siempre un verbo', 'No tiene función'),
+        ('¿Qué significa «Tawantinsuyu»?', 'Las cuatro regiones unidas', 'Cuatro ríos', 'Tierra del sol', 'Camino del inca'),
+    ]),
+    L(25, 'Sustantivos', 6, [
+        ('runa', 'persona', 'n'), ('mayu', 'río', 'n'), ('llaqta', 'pueblo', 'n'),
+        ('suti', 'nombre', 'n'), ('wasi', 'casa', 'n'), ('allqu', 'perro', 'n'),
+        ('tika', 'flor', 'n'), ('rumi', 'piedra', 'n'), ('runakuna', 'personas', 'n'),
+        ('sutikuna', 'nombres', 'n'), ('huk wasi', 'una casa', 'x'), ('llaqtaypi', 'en mi pueblo', 'x'),
+    ], [
+        ('¿Qué son los sutikuna?', 'Los sustantivos (nombres)', 'Los verbos', 'Los adjetivos', 'Los sufijos'),
+        ('¿Cómo se dice «una casa» en quechua?', 'huk wasi', 'wasi huk', 'wasikuna', 'la wasi'),
+        ('¿Llevan artículo los sustantivos quechuas?', 'No', 'Sí, siempre', 'Solo en plural', 'Solo los nombres propios'),
+        ('¿Qué significa «suti»?', 'Nombre', 'Persona', 'Pueblo', 'Piedra'),
+    ]),
+    L(26, 'Sustantivos propios', 6, [
+        ('Qusqu', 'Cusco', 'p'), ('Apurimaq', 'Apurímac', 'p'), ('Amankay', 'Abancay', 'p'),
+        ('Titiqaqa', 'Titicaca', 'p'), ('Willkamayu', 'Vilcanota', 'p'), ('Ayakuchu', 'Ayacucho', 'p'),
+        ('Antawaylla', 'Andahuaylas', 'p'), ('Pachakutiq', 'Pachacútec', 'x'), ('Mama Uqllu', 'Mama Ocllo', 'x'),
+        ('Inti', 'el Sol (divinidad)', 'x'), ('Pachamama', 'Madre Tierra', 'x'),
+    ], [
+        ('¿Cómo se escriben los sustantivos propios?', 'Con mayúscula', 'Con minúscula', 'Con apóstrofo', 'Entre comillas'),
+        ('¿Qué significa «Apurimaq»?', 'El apu que habla', 'Río grande', 'Tierra del sol', 'Pueblo de piedra'),
+        ('¿De dónde viene el nombre de Abancay?', 'De la flor del amancay', 'De un río', 'De un inca', 'Del castellano'),
+        ('¿Qué significa «aya kuchu», origen de Ayacucho?', 'Rincón de los muertos', 'Cerro grande', 'Agua dulce', 'Camino del sol'),
+        ('¿Quién amplió el Tawantinsuyu según la lección?', 'Pachakutiq', 'Mama Uqllu', 'Willkamayu', 'Titiqaqa'),
+    ]),
+    L(27, 'Sustantivos comunes', 6, [
+        ('runa', 'persona', 'n'), ('wasi', 'casa', 'n'), ('llaqta', 'pueblo', 'n'),
+        ('urqu', 'cerro', 'n'), ('pampa', 'llanura', 'n'), ('qucha', 'laguna', 'n'),
+        ('mayu', 'río', 'n'), ('ñan', 'camino', 'n'), ('chakra', 'chacra, terreno de cultivo', 'n'),
+        ('sacha', 'árbol', 'n'), ('rumi', 'piedra', 'n'), ('yaku', 'agua', 'n'),
+    ], [
+        ('¿Cuál es un sustantivo común?', 'mayu', 'Willkamayu', 'Qusqu', 'Titiqaqa'),
+        ('¿Cómo se escriben los sustantivos comunes?', 'Con minúscula', 'Con mayúscula', 'Con apóstrofo', 'Con tilde'),
+    ]),
+    L(28, 'Género en las personas', 7, [
+        ('qari', 'varón', 'n'), ('warmi', 'mujer', 'n'), ('wayna', 'joven varón', 'n'),
+        ('sipas', 'joven mujer', 'n'), ('machu', 'anciano', 'n'), ('paya', 'anciana', 'n'),
+        ('tayta', 'padre', 'n'), ('mama', 'madre', 'n'), ('qari wawa', 'niño', 'n'),
+        ('warmi wawa', 'niña', 'n'), ('yachachiq', 'docente', 'n'),
+    ], [
+        ('¿Tiene el quechua terminaciones ‑o / ‑a para el género?', 'No', 'Sí, como el castellano', 'Solo en plural', 'Solo en adjetivos'),
+        ('¿Cómo se dice «niña»?', 'warmi wawa', 'qari wawa', 'wawa warmi', 'sipas wawa'),
+        ('¿Sirve «yachachiq» para hombre y mujer?', 'Sí, para ambos', 'Solo para hombres', 'Solo para mujeres', 'Solo para niños'),
+    ]),
+    L(29, 'Género en los animales', 7, [
+        ('urqu allqu', 'perro (macho)', 'n'), ('china allqu', 'perra', 'n'), ('urqu llama', 'llama macho', 'n'),
+        ('china llama', 'llama hembra', 'n'), ('urqu misi', 'gato (macho)', 'n'), ('china misi', 'gata', 'n'),
+        ('wallpa', 'gallina', 'n'), ('kanka', 'gallo', 'n'), ('china paqucha', 'alpaca hembra', 'n'),
+        ('urqu paqucha', 'alpaca macho', 'n'), ('uña', 'cría', 'n'),
+    ], [
+        ('¿Qué palabra indica macho en los animales?', 'urqu', 'china', 'warmi', 'paya'),
+        ('¿Qué palabra indica hembra en los animales?', 'china', 'urqu', 'qari', 'machu'),
+        ('Además de «macho», ¿qué otro significado tiene «urqu»?', 'Cerro', 'Río', 'Casa', 'Pie'),
+    ]),
+    L(30, 'Número', 7, [
+        ('wasikuna', 'casas', 'n'), ('runakuna', 'personas', 'n'), ('tikakuna', 'flores', 'n'),
+        ('allqukuna', 'perros', 'n'), ('misikuna', 'gatos', 'n'), ('wawakuna', 'niños', 'n'),
+        ('mayukuna', 'ríos', 'n'), ('qamkuna', 'ustedes', 'x'), ('paykuna', 'ellos o ellas', 'x'),
+        ('kimsa wasi', 'tres casas', 'x'), ('wasiykuna', 'mis casas', 'x'),
+    ], [
+        ('¿Qué sufijo forma el plural?', '‑kuna', '‑s', '‑pi', '‑man'),
+        ('¿Cómo se dice «tres casas»?', 'kimsa wasi', 'kimsa wasikuna', 'wasikuna kimsa', 'kimsakuna wasi'),
+        ('¿Por qué no se usa ‑kuna después de un número?', 'El número ya indica cantidad', 'Porque es incorrecto siempre usar ‑kuna', 'Porque los números son verbos', 'Por la vocal final'),
+        ('¿En qué orden van los sufijos en «wasiykuna»?', 'Primero posesión (‑y), luego plural (‑kuna)', 'Primero plural, luego posesión', 'No importa el orden', 'Solo hay un sufijo'),
+    ]),
+    L(31, 'Adjetivos en personas', 8, [
+        ('allin', 'bueno', 'a'), ('sumaq', 'bonito', 'a'), ('kusisqa', 'feliz', 'a'),
+        ('llakisqa', 'triste', 'a'), ('saykusqa', 'cansado', 'a'), ('sinchi', 'fuerte', 'a'),
+        ('llamkaq', 'trabajador', 'a'), ('qilla', 'perezoso', 'a'), ('yachaysapa', 'sabio', 'a'),
+        ('millay', 'feo', 'a'),
+    ], apoyo=('Chay wayna', 'Ese joven')),
+    L(32, 'Adjetivos en animales', 8, [
+        ('hatun', 'grande', 'a'), ('uchuy', 'pequeño', 'a'), ('pina', 'bravo', 'a'),
+        ('llampu', 'manso', 'a'), ('wira', 'gordo', 'a'), ('tullu', 'flaco', 'a'),
+        ('utqay', 'rápido', 'a'), ('sallqa', 'salvaje', 'a'), ('yana', 'negro', 'a'),
+        ('sumaq', 'bonito', 'a'),
+    ], apoyo=('Kay allqu', 'Este perro')),
+    L(33, 'Adjetivos en cosas u objetos', 8, [
+        ('musuq', 'nuevo', 'a'), ('mawka', 'viejo, usado', 'a'), ('llasa', 'pesado', 'a'),
+        ('hatun', 'grande', 'a'), ('uchuy', 'pequeño', 'a'), ('qunu', 'caliente', 'a'),
+        ('chiri', 'frío', 'a'), ('chaki', 'seco', 'a'), ('huqu', 'mojado', 'a'),
+        ('sumaq', 'bonito', 'a'),
+    ], apoyo=('Kay qiru', 'Este vaso')),
+    L(34, 'Adjetivos en productos', 8, [
+        ('miski', 'dulce', 'a'), ('puchqu', 'agrio', 'a'), ('haya', 'picante', 'a'),
+        ('qatqi', 'amargo', 'a'), ('kachisapa', 'muy salado', 'a'), ('puquq', 'maduro', 'a'),
+        ('llullu', 'tierno', 'a'), ('chawa', 'crudo', 'a'), ('chayasqa', 'cocido', 'a'),
+        ('sumaq', 'rico, excelente', 'a'),
+    ], apoyo=('Kay uchu', 'Este ají')),
+    L(35, 'Adjetivos en plantas', 8, [
+        ('qumir', 'verde', 'a'), ('chaki', 'seco', 'a'), ('llullu', 'tierno', 'a'),
+        ('puquq', 'maduro', 'a'), ('hatun', 'alto, grande', 'a'), ('ñañu', 'delgado', 'a'),
+        ('raku', 'grueso', 'a'), ('sumaq', 'hermoso', 'a'), ('sapi', 'raíz', 'n'),
+        ('rapi', 'hoja', 'n'), ('ruru', 'fruto', 'n'),
+    ], apoyo=('Kay sacha', 'Este árbol')),
+    L(36, 'Adjetivos en partes del cuerpo', 8, [
+        ('hatun', 'grande', 'a'), ('uchuy', 'pequeño', 'a'), ('suni', 'largo', 'a'),
+        ('raku', 'grueso', 'a'), ('ñañu', 'delgado', 'a'), ('yana', 'negro', 'a'),
+        ('yuraq', 'blanco', 'a'), ('qara', 'pelado, calvo', 'a'), ('chukcha', 'cabello', 'n'),
+        ('maki', 'mano', 'n'), ('ñawi', 'ojo', 'n'),
+    ], apoyo=('Ñawin', 'Su ojo')),
+    L(37, 'Verbos usados en la escuela', 9, [
+        ('yachay', 'saber', 'v'), ('yachakuy', 'aprender', 'v'), ('yachachiy', 'enseñar', 'v'),
+        ('qillqay', 'escribir', 'v'), ('ñawinchay', 'leer', 'v'), ('rimay', 'hablar', 'v'),
+        ('uyariy', 'escuchar', 'v'), ('tapuy', 'preguntar', 'v'), ('kutichiy', 'responder', 'v'),
+        ('yupay', 'contar', 'v'),
+    ]),
+    L(38, 'Verbos usados en la cocina', 9, [
+        ('yanuy', 'cocinar', 'v'), ('mikuy', 'comer', 'v'), ('upyay', 'beber', 'v'),
+        ('kuchuy', 'cortar', 'v'), ('timpuy', 'hervir', 'v'), ('kankay', 'asar', 'v'),
+        ('mayllay', 'lavar', 'v'), ('kutay', 'moler', 'v'), ('qaray', 'servir', 'v'),
+        ('mikuna', 'comida', 'n'),
+    ]),
+    L(39, 'Verbos usados en la chacra', 9, [
+        ('chakmay', 'barbechar', 'v'), ('yapuy', 'arar', 'v'), ('tarpuy', 'sembrar', 'v'),
+        ('qarpay', 'regar', 'v'), ('hallmay', 'aporcar', 'v'), ('rutuy', 'segar', 'v'),
+        ('allay', 'cosechar papa', 'v'), ('chakra', 'chacra', 'n'), ('chakitaklla', 'arado de pie', 'n'),
+        ('muhu', 'semilla', 'n'),
+    ]),
+    L(40, 'Verbos usados en la crianza', 9, [
+        ('uyway', 'criar', 'v'), ('michiy', 'pastorear', 'v'), ('qatiy', 'arrear', 'v'),
+        ('qaray', 'dar de comer', 'v'), ('watay', 'amarrar', 'v'), ('chaway', 'ordeñar', 'v'),
+        ('rutuy', 'esquilar', 'v'), ('hampiy', 'curar', 'v'), ('waqaychay', 'cuidar, guardar', 'v'),
+        ('michiq', 'pastor', 'n'),
+    ]),
+    L(41, 'Verbos usados en el juego', 9, [
+        ('pukllay', 'jugar', 'v'), ('kallpay', 'correr', 'v'), ('pitay', 'saltar', 'v'),
+        ('pakakuy', 'esconderse', 'v'), ('maskay', 'buscar', 'v'), ('chutay', 'jalar', 'v'),
+        ('wikchuy', 'lanzar', 'v'), ('asiy', 'reír', 'v'), ('atipay', 'ganar', 'v'),
+        ('pukllana', 'juguete', 'n'),
+    ]),
+    L(42, 'Verbos usados en la casa', 9, [
+        ('pichay', 'barrer', 'v'), ('mayllay', 'lavar', 'v'), ('taqsay', 'lavar ropa', 'v'),
+        ('puñuy', 'dormir', 'v'), ('rikchay', 'despertar', 'v'), ('kichay', 'abrir', 'v'),
+        ('wichqay', 'cerrar', 'v'), ('tiyay', 'sentarse', 'v'), ('yanapay', 'ayudar', 'v'),
+        ('sayay', 'pararse', 'v'),
+    ]),
+    L(43, 'Verbos usados en emociones', 10, [
+        ('munay', 'querer, amar', 'v'), ('kuyay', 'amar con ternura', 'v'), ('kusikuy', 'alegrarse', 'v'),
+        ('llakikuy', 'entristecerse', 'v'), ('waqay', 'llorar', 'v'), ('asiy', 'reír', 'v'),
+        ('manchakuy', 'asustarse', 'v'), ('pinakuy', 'enojarse', 'v'), ('yuyay', 'recordar, pensar', 'v'),
+        ('kusisqa', 'feliz', 'a'),
+    ], apoyo=('Chay wayna', 'Ese joven')),
+    L(44, 'Verbos usados en construcción', 10, [
+        ('wasichay', 'construir una casa', 'v'), ('pirqay', 'levantar paredes', 'v'), ('qatay', 'techar', 'v'),
+        ('llutay', 'enlucir con barro', 'v'), ('takay', 'golpear, martillar', 'v'), ('tupuy', 'medir', 'v'),
+        ('aysay', 'jalar', 'v'), ('allichay', 'arreglar', 'v'), ('pirqa', 'pared', 'n'),
+        ('rumi', 'piedra', 'n'),
+    ]),
+    L(45, 'Verbos usados en caza y pesca', 10, [
+        ('challway', 'pescar', 'v'), ('chakuy', 'cazar en grupo', 'v'), ('hapiy', 'atrapar', 'v'),
+        ('maskay', 'buscar', 'v'), ('qatipay', 'perseguir', 'v'), ('pallay', 'recolectar', 'v'),
+        ('aysay', 'jalar', 'v'), ('challwa', 'pez', 'n'), ('atuq', 'zorro', 'n'),
+        ('wikuña', 'vicuña', 'n'),
+    ]),
+    L(46, 'Verbos usados en la danza y canto', 10, [
+        ('tusuy', 'bailar', 'v'), ('takiy', 'cantar', 'v'), ('tukay', 'tocar un instrumento', 'v'),
+        ('harawiy', 'recitar poesía', 'v'), ('muyuy', 'girar', 'v'), ('qapariy', 'gritar', 'v'),
+        ('raymichay', 'celebrar una fiesta', 'v'), ('qina', 'quena', 'n'), ('pinkullu', 'flauta', 'n'),
+        ('tinya', 'tambor pequeño', 'n'), ('harawi', 'canto poético', 'n'),
+    ]),
+    L(47, 'Verbos usados en cosecha', 10, [
+        ('allay', 'cosechar papa', 'v'), ('pallay', 'recoger', 'v'), ('rutuy', 'segar cereales', 'v'),
+        ('akllay', 'escoger', 'v'), ('apay', 'llevar', 'v'), ('qipiy', 'cargar a la espalda', 'v'),
+        ('waqaychay', 'guardar', 'v'), ('chuñuchay', 'hacer chuño', 'v'), ('minka', 'trabajo comunal', 'n'),
+        ('ayni', 'trabajo recíproco', 'n'),
+    ]),
+    L(48, 'Otros verbos', 10, [
+        ('kay', 'ser, estar', 'v'), ('riy', 'ir', 'v'), ('hamuy', 'venir', 'v'),
+        ('puriy', 'caminar', 'v'), ('rikuy', 'ver', 'v'), ('uyariy', 'oír', 'v'),
+        ('ruway', 'hacer', 'v'), ('quy', 'dar', 'v'), ('apay', 'llevar', 'v'),
+        ('atiy', 'poder', 'v'),
+    ]),
+]

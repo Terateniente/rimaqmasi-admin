@@ -10,11 +10,21 @@ const labelTable = (table) => {
   if (!headers.length) return;
   table.querySelectorAll('tbody tr').forEach((row) => {
     let col = 0;
+    const narrow = [];
     [...row.children].forEach((cell) => {
       const label = headers[col] ?? '';
       if (cell.getAttribute('data-label') !== label) cell.setAttribute('data-label', label);
+      // Celdas con texto largo o contenido rico ocupan toda la fila de la tarjeta
+      const isWide = cell.textContent.trim().length > 18
+        || Boolean(cell.querySelector('img, .word-translation, .rq-progress'));
+      const isSpecial = !label || cell.hasAttribute('colspan') || cell.classList.contains('rq-col-actions')
+        || Boolean(cell.querySelector('.rq-icon-btn'));
+      if (!isWide && !isSpecial) narrow.push(cell);
+      cell.dataset.wide = isWide ? '1' : '0';
       col += Number(cell.getAttribute('colspan')) || 1;
     });
+    // Los datos cortos van de a dos; si sobra uno, ocupa toda la fila
+    if (narrow.length % 2 === 1) narrow[narrow.length - 1].dataset.wide = '1';
   });
 };
 

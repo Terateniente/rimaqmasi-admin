@@ -590,7 +590,23 @@ export const Unidades = () => {
                   <div className="rq-stat-card"><DetailStat icon={ListTree} label="Orden de unidad" value={`#${ordenOf(viewing)}`} /></div>
                   <div className="rq-stat-card"><DetailStat icon={Layers} label="Total sesiones" value={viewing.sesiones?.length || 0} /></div>
                   <div className="rq-stat-card">
-                    <DetailStat icon={viewing.url_imagen ? ZoomIn : ImageOff} label="Imagen" value={viewing.url_imagen ? 'Configurada' : 'Por defecto'} />
+                    {viewing.url_imagen ? (
+                      <div className="rq-stat">
+                        <button
+                          type="button"
+                          className="rq-thumb-zoom rq-tile"
+                          style={{ width: 44, height: 44 }}
+                          onClick={() => setLightboxImage({ src: resolveMediaUrl(viewing.url_imagen), alt: tituloOf(viewing) })}
+                          aria-label={`Ampliar imagen de ${tituloOf(viewing)}`}
+                        >
+                          <img src={resolveMediaUrl(viewing.url_imagen)} alt="" crossOrigin="anonymous" />
+                          <span className="rq-thumb-zoom__hint"><ZoomIn size={14} /></span>
+                        </button>
+                        <div><span className="rq-overline">Imagen</span><span className="rq-stat__value">Configurada</span></div>
+                      </div>
+                    ) : (
+                      <DetailStat icon={ImageOff} label="Imagen" value="Por defecto" />
+                    )}
                   </div>
                 </div>
               </div>

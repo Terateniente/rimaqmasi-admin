@@ -1,0 +1,3034 @@
+[
+ {
+  "termino": "Qusqu",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈqos.qo/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Cusco",
+    "definicion_origen": "Qusqu",
+    "definicion_destino": "Cusco",
+    "ejemplo_origen": "Ñuqa Qusqumanta kani.",
+    "ejemplo_traduccion": "Soy de Cusco."
+   }
+  ],
+  "leccion_id": 1
+ },
+ {
+  "termino": "Wasikuna",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/wa.si.ˈku.na/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Casas",
+    "definicion_origen": "Wasikuna",
+    "definicion_destino": "Casas",
+    "ejemplo_origen": "Ñuqa wasikunata rikuni.",
+    "ejemplo_traduccion": "Yo veo: casas."
+   }
+  ],
+  "leccion_id": 2
+ },
+ {
+  "termino": "Wasiy",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈwa.sij/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Mi casa",
+    "definicion_origen": "Wasiy",
+    "definicion_destino": "Mi casa",
+    "ejemplo_origen": "Ñuqa wasiyta rikuni.",
+    "ejemplo_traduccion": "Yo veo: mi casa."
+   }
+  ],
+  "leccion_id": 2
+ },
+ {
+  "termino": "Wasipi",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/wa.ˈsi.pi/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "En la casa",
+    "definicion_origen": "Wasipi",
+    "definicion_destino": "En la casa"
+   }
+  ],
+  "leccion_id": 2
+ },
+ {
+  "termino": "Khuchi",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈkʰu.t͡ʃi/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Cerdo",
+    "definicion_origen": "Khuchi",
+    "definicion_destino": "Cerdo",
+    "ejemplo_origen": "Ñuqa khuchita rikuni.",
+    "ejemplo_traduccion": "Yo veo: cerdo."
+   }
+  ],
+  "leccion_id": 6
+ },
+ {
+  "termino": "Qhapaq",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈqʰa.paq/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Poderoso, noble",
+    "definicion_origen": "Qhapaq",
+    "definicion_destino": "Poderoso, noble",
+    "ejemplo_origen": "Kay allquqa qhapaqmi.",
+    "ejemplo_traduccion": "Este perro es poderoso, noble."
+   }
+  ],
+  "leccion_id": 6
+ },
+ {
+  "termino": "Thanta",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈtʰan.ta/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Trapo viejo",
+    "definicion_origen": "Thanta",
+    "definicion_destino": "Trapo viejo",
+    "ejemplo_origen": "Ñuqa thantata rikuni.",
+    "ejemplo_traduccion": "Yo veo: trapo viejo."
+   }
+  ],
+  "leccion_id": 6
+ },
+ {
+  "termino": "Chhalla",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈt͡ʃʰa.ʎa/",
+  "categorias_ids": [
+   4
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Hoja seca del maíz",
+    "definicion_origen": "Chhalla",
+    "definicion_destino": "Hoja seca del maíz",
+    "ejemplo_origen": "Ñuqa chhallata rikuni.",
+    "ejemplo_traduccion": "Yo veo: hoja seca del maíz."
+   }
+  ],
+  "leccion_id": 6
+ },
+ {
+  "termino": "Khipu",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈkʰi.pu/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Quipu",
+    "definicion_origen": "Khipu",
+    "definicion_destino": "Quipu",
+    "ejemplo_origen": "Ñuqa khiputa rikuni.",
+    "ejemplo_traduccion": "Yo veo: quipu."
+   }
+  ],
+  "leccion_id": 6
+ },
+ {
+  "termino": "Mikhuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈmi.kʰuj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Comer",
+    "definicion_origen": "Mikhuy",
+    "definicion_destino": "Comer",
+    "ejemplo_origen": "Ñuqa kunan mikhuni.",
+    "ejemplo_traduccion": "Yo, ahora: comer."
+   }
+  ],
+  "leccion_id": 6
+ },
+ {
+  "termino": "Qhari",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈqʰa.ɾi/",
+  "categorias_ids": [
+   1
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Varón",
+    "definicion_origen": "Qhari",
+    "definicion_destino": "Varón",
+    "ejemplo_origen": "Ñuqa qharita rikuni.",
+    "ejemplo_traduccion": "Yo veo: varón."
+   }
+  ],
+  "leccion_id": 6
+ },
+ {
+  "termino": "Qhatu",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈqʰa.tu/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Mercado",
+    "definicion_origen": "Qhatu",
+    "definicion_destino": "Mercado",
+    "ejemplo_origen": "Ñuqa qhatuta rikuni.",
+    "ejemplo_traduccion": "Yo veo: mercado."
+   }
+  ],
+  "leccion_id": 6
+ },
+ {
+  "termino": "T'ika",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈtʼi.ka/",
+  "categorias_ids": [
+   4
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Flor",
+    "definicion_origen": "T'ika",
+    "definicion_destino": "Flor",
+    "ejemplo_origen": "Ñuqa t'ikata rikuni.",
+    "ejemplo_traduccion": "Yo veo: flor."
+   }
+  ],
+  "leccion_id": 7
+ },
+ {
+  "termino": "P'acha",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈpʼa.t͡ʃa/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Ropa",
+    "definicion_origen": "P'acha",
+    "definicion_destino": "Ropa",
+    "ejemplo_origen": "Ñuqa p'achata rikuni.",
+    "ejemplo_traduccion": "Yo veo: ropa."
+   }
+  ],
+  "leccion_id": 7
+ },
+ {
+  "termino": "Ch'aki",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈt͡ʃʼa.ki/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Seco",
+    "definicion_origen": "Ch'aki",
+    "definicion_destino": "Seco",
+    "ejemplo_origen": "Kay allquqa ch'akim.",
+    "ejemplo_traduccion": "Este perro es seco."
+   }
+  ],
+  "leccion_id": 7
+ },
+ {
+  "termino": "Q'illu",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈqʼe.ʎu/",
+  "categorias_ids": [
+   7
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Amarillo",
+    "definicion_origen": "Q'illu",
+    "definicion_destino": "Amarillo",
+    "ejemplo_origen": "Kay allquqa q'illum.",
+    "ejemplo_traduccion": "Este perro es amarillo."
+   }
+  ],
+  "leccion_id": 7
+ },
+ {
+  "termino": "K'aspi",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈkʼas.pi/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Palo",
+    "definicion_origen": "K'aspi",
+    "definicion_destino": "Palo",
+    "ejemplo_origen": "Ñuqa k'aspita rikuni.",
+    "ejemplo_traduccion": "Yo veo: palo."
+   }
+  ],
+  "leccion_id": 7
+ },
+ {
+  "termino": "T'anta",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈtʼan.ta/",
+  "categorias_ids": [
+   5
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Pan",
+    "definicion_origen": "T'anta",
+    "definicion_destino": "Pan",
+    "ejemplo_origen": "Ñuqa t'antata rikuni.",
+    "ejemplo_traduccion": "Yo veo: pan."
+   }
+  ],
+  "leccion_id": 7
+ },
+ {
+  "termino": "Q'umir",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈqʼo.miɾ/",
+  "categorias_ids": [
+   7
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Verde",
+    "definicion_origen": "Q'umir",
+    "definicion_destino": "Verde",
+    "ejemplo_origen": "Kay allquqa q'umirmi.",
+    "ejemplo_traduccion": "Este perro es verde."
+   }
+  ],
+  "leccion_id": 7
+ },
+ {
+  "termino": "K'anchay",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈkʼan.t͡ʃaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Alumbrar",
+    "definicion_origen": "K'anchay",
+    "definicion_destino": "Alumbrar",
+    "ejemplo_origen": "Ñuqa kunan k'anchani.",
+    "ejemplo_traduccion": "Yo, ahora: alumbrar."
+   }
+  ],
+  "leccion_id": 7
+ },
+ {
+  "termino": "Ch'uspa",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈt͡ʃʼus.pa/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Bolsita tejida",
+    "definicion_origen": "Ch'uspa",
+    "definicion_destino": "Bolsita tejida",
+    "ejemplo_origen": "Ñuqa ch'uspata rikuni.",
+    "ejemplo_traduccion": "Yo veo: bolsita tejida."
+   }
+  ],
+  "leccion_id": 7
+ },
+ {
+  "termino": "P'unchay",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈpʼun.t͡ʃaj/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Día",
+    "definicion_origen": "P'unchay",
+    "definicion_destino": "Día",
+    "ejemplo_origen": "Ñuqa p'unchayta rikuni.",
+    "ejemplo_traduccion": "Yo veo: día."
+   }
+  ],
+  "leccion_id": 7
+ },
+ {
+  "termino": "Turi",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈtu.ɾi/",
+  "categorias_ids": [
+   1
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Hermano (lo dice una mujer)",
+    "definicion_origen": "Turi",
+    "definicion_destino": "Hermano (lo dice una mujer)",
+    "ejemplo_origen": "Ñuqa turita rikuni.",
+    "ejemplo_traduccion": "Yo veo: hermano (lo dice una mujer)."
+   }
+  ],
+  "leccion_id": 8
+ },
+ {
+  "termino": "Añas",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈa.ɲas/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Zorrino",
+    "definicion_origen": "Añas",
+    "definicion_destino": "Zorrino",
+    "ejemplo_origen": "Ñuqa añasta rikuni.",
+    "ejemplo_traduccion": "Yo veo: zorrino."
+   }
+  ],
+  "leccion_id": 9
+ },
+ {
+  "termino": "Qura",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈqo.ɾa/",
+  "categorias_ids": [
+   4
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Hierba",
+    "definicion_origen": "Qura",
+    "definicion_destino": "Hierba",
+    "ejemplo_origen": "Ñuqa qurata rikuni.",
+    "ejemplo_traduccion": "Yo veo: hierba."
+   }
+  ],
+  "leccion_id": 10
+ },
+ {
+  "termino": "Kinwa",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈkin.wa/",
+  "categorias_ids": [
+   5
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Quinua",
+    "definicion_origen": "Kinwa",
+    "definicion_destino": "Quinua",
+    "ejemplo_origen": "Ñuqa kinwata rikuni.",
+    "ejemplo_traduccion": "Yo veo: quinua."
+   }
+  ],
+  "leccion_id": 10
+ },
+ {
+  "termino": "Puyu",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈpu.ju/",
+  "categorias_ids": [
+   6
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Nube",
+    "definicion_origen": "Puyu",
+    "definicion_destino": "Nube",
+    "ejemplo_origen": "Ñuqa puyuta rikuni.",
+    "ejemplo_traduccion": "Yo veo: nube."
+   }
+  ],
+  "leccion_id": 13
+ },
+ {
+  "termino": "Killay",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈki.ʎaj/",
+  "categorias_ids": [
+   12
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Hierro",
+    "definicion_origen": "Killay",
+    "definicion_destino": "Hierro",
+    "ejemplo_origen": "Ñuqa killayta rikuni.",
+    "ejemplo_traduccion": "Yo veo: hierro."
+   }
+  ],
+  "leccion_id": 15
+ },
+ {
+  "termino": "Qullqiyuq",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/qoʎ.ˈqe.joq/",
+  "categorias_ids": [
+   12
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Que tiene dinero",
+    "definicion_origen": "Qullqiyuq",
+    "definicion_destino": "Que tiene dinero",
+    "ejemplo_origen": "Chay waynaqa qullqiyuqmi.",
+    "ejemplo_traduccion": "Ese joven es que tiene dinero."
+   }
+  ],
+  "leccion_id": 15
+ },
+ {
+  "termino": "Kuchuna",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ku.ˈt͡ʃu.na/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Cuchillo",
+    "definicion_origen": "Kuchuna",
+    "definicion_destino": "Cuchillo",
+    "ejemplo_origen": "Ñuqa kuchunata rikuni.",
+    "ejemplo_traduccion": "Yo veo: cuchillo."
+   }
+  ],
+  "leccion_id": 17
+ },
+ {
+  "termino": "Kipu",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈki.pu/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Quipu",
+    "definicion_origen": "Kipu",
+    "definicion_destino": "Quipu",
+    "ejemplo_origen": "Ñuqa kiputa rikuni.",
+    "ejemplo_traduccion": "Yo veo: quipu."
+   }
+  ],
+  "leccion_id": 17
+ },
+ {
+  "termino": "Qulla Puquy",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈqo.ʎa ˈpu.qoj/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Enero",
+    "definicion_origen": "Qulla Puquy",
+    "definicion_destino": "Enero",
+    "ejemplo_origen": "Kunanqa Qulla Puquy killam.",
+    "ejemplo_traduccion": "Ahora es el mes de enero."
+   }
+  ],
+  "leccion_id": 19
+ },
+ {
+  "termino": "Hatun Puquy",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈha.tun ˈpu.qoj/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Febrero",
+    "definicion_origen": "Hatun Puquy",
+    "definicion_destino": "Febrero",
+    "ejemplo_origen": "Kunanqa Hatun Puquy killam.",
+    "ejemplo_traduccion": "Ahora es el mes de febrero."
+   }
+  ],
+  "leccion_id": 19
+ },
+ {
+  "termino": "Pawqar Waray",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈpaw.qaɾ ˈwa.ɾaj/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Marzo",
+    "definicion_origen": "Pawqar Waray",
+    "definicion_destino": "Marzo",
+    "ejemplo_origen": "Kunanqa Pawqar Waray killam.",
+    "ejemplo_traduccion": "Ahora es el mes de marzo."
+   }
+  ],
+  "leccion_id": 19
+ },
+ {
+  "termino": "Ayriway",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/aj.ˈɾi.waj/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Abril",
+    "definicion_origen": "Ayriway",
+    "definicion_destino": "Abril",
+    "ejemplo_origen": "Kunanqa Ayriway killam.",
+    "ejemplo_traduccion": "Ahora es el mes de abril."
+   }
+  ],
+  "leccion_id": 19
+ },
+ {
+  "termino": "Aymuray",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/aj.ˈmu.ɾaj/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Mayo",
+    "definicion_origen": "Aymuray",
+    "definicion_destino": "Mayo",
+    "ejemplo_origen": "Kunanqa Aymuray killam.",
+    "ejemplo_traduccion": "Ahora es el mes de mayo."
+   }
+  ],
+  "leccion_id": 19
+ },
+ {
+  "termino": "Inti Raymi",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈin.ti ˈɾaj.mi/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Junio",
+    "definicion_origen": "Inti Raymi",
+    "definicion_destino": "Junio",
+    "ejemplo_origen": "Kunanqa Inti Raymi killam.",
+    "ejemplo_traduccion": "Ahora es el mes de junio."
+   }
+  ],
+  "leccion_id": 19
+ },
+ {
+  "termino": "Anta Situwa",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈan.ta si.ˈtu.wa/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Julio",
+    "definicion_origen": "Anta Situwa",
+    "definicion_destino": "Julio",
+    "ejemplo_origen": "Kunanqa Anta Situwa killam.",
+    "ejemplo_traduccion": "Ahora es el mes de julio."
+   }
+  ],
+  "leccion_id": 19
+ },
+ {
+  "termino": "Qhapaq Situwa",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈqʰa.paq si.ˈtu.wa/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Agosto",
+    "definicion_origen": "Qhapaq Situwa",
+    "definicion_destino": "Agosto",
+    "ejemplo_origen": "Kunanqa Qhapaq Situwa killam.",
+    "ejemplo_traduccion": "Ahora es el mes de agosto."
+   }
+  ],
+  "leccion_id": 19
+ },
+ {
+  "termino": "Quya Raymi",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈqo.ja ˈɾaj.mi/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Septiembre",
+    "definicion_origen": "Quya Raymi",
+    "definicion_destino": "Septiembre",
+    "ejemplo_origen": "Kunanqa Quya Raymi killam.",
+    "ejemplo_traduccion": "Ahora es el mes de septiembre."
+   }
+  ],
+  "leccion_id": 19
+ },
+ {
+  "termino": "Uma Raymi",
+  "idioma_id": 2,
+  "nivel_dificultad": 1,
+  "transcripcion_fonetica": "/ˈu.ma ˈɾaj.mi/",
+  "categorias_ids": [
+   10
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Octubre",
+    "definicion_origen": "Uma Raymi",
+    "definicion_destino": "Octubre",
+    "ejemplo_origen": "Kunanqa Uma Raymi killam.",
+    "ejemplo_traduccion": "Ahora es el mes de octubre."
+   }
+  ],
+  "leccion_id": 19
+ },
+ {
+  "termino": "Kurus",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈku.ɾus/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Cruz",
+    "definicion_origen": "Kurus",
+    "definicion_destino": "Cruz",
+    "ejemplo_origen": "Ñuqa kurusta rikuni.",
+    "ejemplo_traduccion": "Yo veo: cruz."
+   }
+  ],
+  "leccion_id": 21
+ },
+ {
+  "termino": "Palatu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/pa.ˈla.tu/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Plato",
+    "definicion_origen": "Palatu",
+    "definicion_destino": "Plato",
+    "ejemplo_origen": "Ñuqa palatuta rikuni.",
+    "ejemplo_traduccion": "Yo veo: plato."
+   }
+  ],
+  "leccion_id": 21
+ },
+ {
+  "termino": "Rimani",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ɾi.ˈma.ni/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Yo hablo",
+    "definicion_origen": "Rimani",
+    "definicion_destino": "Yo hablo"
+   }
+  ],
+  "leccion_id": 22
+ },
+ {
+  "termino": "Mikuni",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/mi.ˈku.ni/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Yo como",
+    "definicion_origen": "Mikuni",
+    "definicion_destino": "Yo como"
+   }
+  ],
+  "leccion_id": 22
+ },
+ {
+  "termino": "Rimachkani",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ɾi.mat͡ʃ.ˈka.ni/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Estoy hablando",
+    "definicion_origen": "Rimachkani",
+    "definicion_destino": "Estoy hablando"
+   }
+  ],
+  "leccion_id": 22
+ },
+ {
+  "termino": "Wasiyki",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/wa.ˈsij.ki/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Tu casa",
+    "definicion_origen": "Wasiyki",
+    "definicion_destino": "Tu casa"
+   }
+  ],
+  "leccion_id": 23
+ },
+ {
+  "termino": "Wasin",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈwa.sin/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Su casa",
+    "definicion_origen": "Wasin",
+    "definicion_destino": "Su casa"
+   }
+  ],
+  "leccion_id": 23
+ },
+ {
+  "termino": "Wasiman",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/wa.ˈsi.man/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Hacia la casa",
+    "definicion_origen": "Wasiman",
+    "definicion_destino": "Hacia la casa"
+   }
+  ],
+  "leccion_id": 23
+ },
+ {
+  "termino": "Wasimanta",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/wa.si.ˈman.ta/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Desde la casa",
+    "definicion_origen": "Wasimanta",
+    "definicion_destino": "Desde la casa"
+   }
+  ],
+  "leccion_id": 23
+ },
+ {
+  "termino": "Mamaywan",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ma.ˈmaj.wan/",
+  "categorias_ids": [
+   1
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Con mi madre",
+    "definicion_origen": "Mamaywan",
+    "definicion_destino": "Con mi madre"
+   }
+  ],
+  "leccion_id": 23
+ },
+ {
+  "termino": "Rimanki",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ɾi.ˈman.ki/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Tú hablas",
+    "definicion_origen": "Rimanki",
+    "definicion_destino": "Tú hablas"
+   }
+  ],
+  "leccion_id": 23
+ },
+ {
+  "termino": "Mamaqucha",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ma.ma.ˈqo.t͡ʃa/",
+  "categorias_ids": [
+   6
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Mar",
+    "definicion_origen": "Mamaqucha",
+    "definicion_destino": "Mar",
+    "ejemplo_origen": "Ñuqa Mamaquchata rikuni.",
+    "ejemplo_traduccion": "Yo veo: mar."
+   }
+  ],
+  "leccion_id": 24
+ },
+ {
+  "termino": "Tawantinsuyu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ta.wan.tin.ˈsu.ju/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Las cuatro regiones unidas",
+    "definicion_origen": "Tawantinsuyu",
+    "definicion_destino": "Las cuatro regiones unidas",
+    "ejemplo_origen": "Ñuqa Tawantinsuyumanta kani.",
+    "ejemplo_traduccion": "Soy de las cuatro regiones unidas."
+   }
+  ],
+  "leccion_id": 24
+ },
+ {
+  "termino": "Yana uma",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈja.na ˈu.ma/",
+  "categorias_ids": [
+   2
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Cabeza negra",
+    "definicion_origen": "Yana uma",
+    "definicion_destino": "Cabeza negra"
+   }
+  ],
+  "leccion_id": 24
+ },
+ {
+  "termino": "Suti",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈsu.ti/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Nombre",
+    "definicion_origen": "Suti",
+    "definicion_destino": "Nombre",
+    "ejemplo_origen": "Ñuqa sutita rikuni.",
+    "ejemplo_traduccion": "Yo veo: nombre."
+   }
+  ],
+  "leccion_id": 25
+ },
+ {
+  "termino": "Runakuna",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ɾu.na.ˈku.na/",
+  "categorias_ids": [
+   1
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Personas",
+    "definicion_origen": "Runakuna",
+    "definicion_destino": "Personas",
+    "ejemplo_origen": "Ñuqa runakunata rikuni.",
+    "ejemplo_traduccion": "Yo veo: personas."
+   }
+  ],
+  "leccion_id": 25
+ },
+ {
+  "termino": "Sutikuna",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/su.ti.ˈku.na/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Nombres",
+    "definicion_origen": "Sutikuna",
+    "definicion_destino": "Nombres",
+    "ejemplo_origen": "Ñuqa sutikunata rikuni.",
+    "ejemplo_traduccion": "Yo veo: nombres."
+   }
+  ],
+  "leccion_id": 25
+ },
+ {
+  "termino": "Apurimaq",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/a.pu.ˈɾi.maq/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Apurímac",
+    "definicion_origen": "Apurimaq",
+    "definicion_destino": "Apurímac",
+    "ejemplo_origen": "Ñuqa Apurimaqmanta kani.",
+    "ejemplo_traduccion": "Soy de Apurímac."
+   }
+  ],
+  "leccion_id": 26
+ },
+ {
+  "termino": "Amankay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/a.ˈman.kaj/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Abancay",
+    "definicion_origen": "Amankay",
+    "definicion_destino": "Abancay",
+    "ejemplo_origen": "Ñuqa Amankaymanta kani.",
+    "ejemplo_traduccion": "Soy de Abancay."
+   }
+  ],
+  "leccion_id": 26
+ },
+ {
+  "termino": "Titiqaqa",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ti.ti.ˈqa.qa/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Titicaca",
+    "definicion_origen": "Titiqaqa",
+    "definicion_destino": "Titicaca",
+    "ejemplo_origen": "Ñuqa Titiqaqamanta kani.",
+    "ejemplo_traduccion": "Soy de Titicaca."
+   }
+  ],
+  "leccion_id": 26
+ },
+ {
+  "termino": "Willkamayu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/wiʎ.ka.ˈma.ju/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Vilcanota",
+    "definicion_origen": "Willkamayu",
+    "definicion_destino": "Vilcanota",
+    "ejemplo_origen": "Ñuqa Willkamayumanta kani.",
+    "ejemplo_traduccion": "Soy de Vilcanota."
+   }
+  ],
+  "leccion_id": 26
+ },
+ {
+  "termino": "Ayakuchu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/a.ja.ˈku.t͡ʃu/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Ayacucho",
+    "definicion_origen": "Ayakuchu",
+    "definicion_destino": "Ayacucho",
+    "ejemplo_origen": "Ñuqa Ayakuchumanta kani.",
+    "ejemplo_traduccion": "Soy de Ayacucho."
+   }
+  ],
+  "leccion_id": 26
+ },
+ {
+  "termino": "Antawaylla",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/an.ta.ˈwaj.ʎa/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Andahuaylas",
+    "definicion_origen": "Antawaylla",
+    "definicion_destino": "Andahuaylas",
+    "ejemplo_origen": "Ñuqa Antawayllamanta kani.",
+    "ejemplo_traduccion": "Soy de Andahuaylas."
+   }
+  ],
+  "leccion_id": 26
+ },
+ {
+  "termino": "Pachakutiq",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/pa.t͡ʃa.ˈku.teq/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Pachacútec",
+    "definicion_origen": "Pachakutiq",
+    "definicion_destino": "Pachacútec"
+   }
+  ],
+  "leccion_id": 26
+ },
+ {
+  "termino": "Mama Uqllu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈma.ma ˈoq.ʎu/",
+  "categorias_ids": [
+   11
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Mama Ocllo",
+    "definicion_origen": "Mama Uqllu",
+    "definicion_destino": "Mama Ocllo"
+   }
+  ],
+  "leccion_id": 26
+ },
+ {
+  "termino": "Qari wawa",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈqa.ɾi ˈwa.wa/",
+  "categorias_ids": [
+   1
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Niño",
+    "definicion_origen": "Qari wawa",
+    "definicion_destino": "Niño",
+    "ejemplo_origen": "Ñuqa qari wawata rikuni.",
+    "ejemplo_traduccion": "Yo veo: niño."
+   }
+  ],
+  "leccion_id": 28
+ },
+ {
+  "termino": "Warmi wawa",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈwaɾ.mi ˈwa.wa/",
+  "categorias_ids": [
+   1
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Niña",
+    "definicion_origen": "Warmi wawa",
+    "definicion_destino": "Niña",
+    "ejemplo_origen": "Ñuqa warmi wawata rikuni.",
+    "ejemplo_traduccion": "Yo veo: niña."
+   }
+  ],
+  "leccion_id": 28
+ },
+ {
+  "termino": "Urqu allqu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈuɾ.qo ˈaʎ.qo/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Perro (macho)",
+    "definicion_origen": "Urqu allqu",
+    "definicion_destino": "Perro (macho)",
+    "ejemplo_origen": "Ñuqa urqu allquta rikuni.",
+    "ejemplo_traduccion": "Yo veo: perro (macho)."
+   }
+  ],
+  "leccion_id": 29
+ },
+ {
+  "termino": "China allqu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈt͡ʃi.na ˈaʎ.qo/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Perra",
+    "definicion_origen": "China allqu",
+    "definicion_destino": "Perra",
+    "ejemplo_origen": "Ñuqa china allquta rikuni.",
+    "ejemplo_traduccion": "Yo veo: perra."
+   }
+  ],
+  "leccion_id": 29
+ },
+ {
+  "termino": "Urqu llama",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈuɾ.qo ˈʎa.ma/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Llama macho",
+    "definicion_origen": "Urqu llama",
+    "definicion_destino": "Llama macho",
+    "ejemplo_origen": "Ñuqa urqu llamata rikuni.",
+    "ejemplo_traduccion": "Yo veo: llama macho."
+   }
+  ],
+  "leccion_id": 29
+ },
+ {
+  "termino": "China llama",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈt͡ʃi.na ˈʎa.ma/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Llama hembra",
+    "definicion_origen": "China llama",
+    "definicion_destino": "Llama hembra",
+    "ejemplo_origen": "Ñuqa china llamata rikuni.",
+    "ejemplo_traduccion": "Yo veo: llama hembra."
+   }
+  ],
+  "leccion_id": 29
+ },
+ {
+  "termino": "Urqu misi",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈuɾ.qo ˈmi.si/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Gato (macho)",
+    "definicion_origen": "Urqu misi",
+    "definicion_destino": "Gato (macho)",
+    "ejemplo_origen": "Ñuqa urqu misita rikuni.",
+    "ejemplo_traduccion": "Yo veo: gato (macho)."
+   }
+  ],
+  "leccion_id": 29
+ },
+ {
+  "termino": "China misi",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈt͡ʃi.na ˈmi.si/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Gata",
+    "definicion_origen": "China misi",
+    "definicion_destino": "Gata",
+    "ejemplo_origen": "Ñuqa china misita rikuni.",
+    "ejemplo_traduccion": "Yo veo: gata."
+   }
+  ],
+  "leccion_id": 29
+ },
+ {
+  "termino": "China paqucha",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈt͡ʃi.na pa.ˈqo.t͡ʃa/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Alpaca hembra",
+    "definicion_origen": "China paqucha",
+    "definicion_destino": "Alpaca hembra",
+    "ejemplo_origen": "Ñuqa china paquchata rikuni.",
+    "ejemplo_traduccion": "Yo veo: alpaca hembra."
+   }
+  ],
+  "leccion_id": 29
+ },
+ {
+  "termino": "Urqu paqucha",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈuɾ.qo pa.ˈqo.t͡ʃa/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Alpaca macho",
+    "definicion_origen": "Urqu paqucha",
+    "definicion_destino": "Alpaca macho",
+    "ejemplo_origen": "Ñuqa urqu paquchata rikuni.",
+    "ejemplo_traduccion": "Yo veo: alpaca macho."
+   }
+  ],
+  "leccion_id": 29
+ },
+ {
+  "termino": "Tikakuna",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ti.ka.ˈku.na/",
+  "categorias_ids": [
+   4
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Flores",
+    "definicion_origen": "Tikakuna",
+    "definicion_destino": "Flores",
+    "ejemplo_origen": "Ñuqa tikakunata rikuni.",
+    "ejemplo_traduccion": "Yo veo: flores."
+   }
+  ],
+  "leccion_id": 30
+ },
+ {
+  "termino": "Allqukuna",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/aʎ.qo.ˈku.na/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Perros",
+    "definicion_origen": "Allqukuna",
+    "definicion_destino": "Perros",
+    "ejemplo_origen": "Ñuqa allqukunata rikuni.",
+    "ejemplo_traduccion": "Yo veo: perros."
+   }
+  ],
+  "leccion_id": 30
+ },
+ {
+  "termino": "Misikuna",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/mi.si.ˈku.na/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Gatos",
+    "definicion_origen": "Misikuna",
+    "definicion_destino": "Gatos",
+    "ejemplo_origen": "Ñuqa misikunata rikuni.",
+    "ejemplo_traduccion": "Yo veo: gatos."
+   }
+  ],
+  "leccion_id": 30
+ },
+ {
+  "termino": "Wawakuna",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/wa.wa.ˈku.na/",
+  "categorias_ids": [
+   1
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Niños",
+    "definicion_origen": "Wawakuna",
+    "definicion_destino": "Niños",
+    "ejemplo_origen": "Ñuqa wawakunata rikuni.",
+    "ejemplo_traduccion": "Yo veo: niños."
+   }
+  ],
+  "leccion_id": 30
+ },
+ {
+  "termino": "Mayukuna",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ma.ju.ˈku.na/",
+  "categorias_ids": [
+   6
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Ríos",
+    "definicion_origen": "Mayukuna",
+    "definicion_destino": "Ríos",
+    "ejemplo_origen": "Ñuqa mayukunata rikuni.",
+    "ejemplo_traduccion": "Yo veo: ríos."
+   }
+  ],
+  "leccion_id": 30
+ },
+ {
+  "termino": "Kimsa wasi",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈkim.sa ˈwa.si/",
+  "categorias_ids": [
+   8
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Tres casas",
+    "definicion_origen": "Kimsa wasi",
+    "definicion_destino": "Tres casas"
+   }
+  ],
+  "leccion_id": 30
+ },
+ {
+  "termino": "Kusisqa",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ku.ˈsis.qa/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Feliz",
+    "definicion_origen": "Kusisqa",
+    "definicion_destino": "Feliz",
+    "ejemplo_origen": "Chay waynaqa kusisqam.",
+    "ejemplo_traduccion": "Ese joven es feliz."
+   }
+  ],
+  "leccion_id": 31
+ },
+ {
+  "termino": "Llakisqa",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ʎa.ˈkis.qa/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Triste",
+    "definicion_origen": "Llakisqa",
+    "definicion_destino": "Triste",
+    "ejemplo_origen": "Chay waynaqa llakisqam.",
+    "ejemplo_traduccion": "Ese joven es triste."
+   }
+  ],
+  "leccion_id": 31
+ },
+ {
+  "termino": "Llamkaq",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈʎam.kaq/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Trabajador",
+    "definicion_origen": "Llamkaq",
+    "definicion_destino": "Trabajador",
+    "ejemplo_origen": "Chay waynaqa llamkaqmi.",
+    "ejemplo_traduccion": "Ese joven es trabajador."
+   }
+  ],
+  "leccion_id": 31
+ },
+ {
+  "termino": "Millay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈmi.ʎaj/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Feo",
+    "definicion_origen": "Millay",
+    "definicion_destino": "Feo",
+    "ejemplo_origen": "Chay waynaqa millaymi.",
+    "ejemplo_traduccion": "Ese joven es feo."
+   }
+  ],
+  "leccion_id": 31
+ },
+ {
+  "termino": "Uchuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈu.t͡ʃuj/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Pequeño",
+    "definicion_origen": "Uchuy",
+    "definicion_destino": "Pequeño",
+    "ejemplo_origen": "Kay allquqa uchuymi.",
+    "ejemplo_traduccion": "Este perro es pequeño."
+   }
+  ],
+  "leccion_id": 32
+ },
+ {
+  "termino": "Pina",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈpi.na/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Bravo",
+    "definicion_origen": "Pina",
+    "definicion_destino": "Bravo",
+    "ejemplo_origen": "Kay allquqa pinam.",
+    "ejemplo_traduccion": "Este perro es bravo."
+   }
+  ],
+  "leccion_id": 32
+ },
+ {
+  "termino": "Sallqa",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈsaʎ.qa/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Salvaje",
+    "definicion_origen": "Sallqa",
+    "definicion_destino": "Salvaje",
+    "ejemplo_origen": "Kay allquqa sallqam.",
+    "ejemplo_traduccion": "Este perro es salvaje."
+   }
+  ],
+  "leccion_id": 32
+ },
+ {
+  "termino": "Llasa",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈʎa.sa/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Pesado",
+    "definicion_origen": "Llasa",
+    "definicion_destino": "Pesado",
+    "ejemplo_origen": "Kay qiruqa llasam.",
+    "ejemplo_traduccion": "Este vaso es pesado."
+   }
+  ],
+  "leccion_id": 33
+ },
+ {
+  "termino": "Qunu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈqo.nu/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Caliente",
+    "definicion_origen": "Qunu",
+    "definicion_destino": "Caliente",
+    "ejemplo_origen": "Kay qiruqa qunum.",
+    "ejemplo_traduccion": "Este vaso es caliente."
+   }
+  ],
+  "leccion_id": 33
+ },
+ {
+  "termino": "Puchqu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈput͡ʃ.qo/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Agrio",
+    "definicion_origen": "Puchqu",
+    "definicion_destino": "Agrio",
+    "ejemplo_origen": "Kay uchuqa puchqum.",
+    "ejemplo_traduccion": "Este ají es agrio."
+   }
+  ],
+  "leccion_id": 34
+ },
+ {
+  "termino": "Haya",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈha.ja/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Picante",
+    "definicion_origen": "Haya",
+    "definicion_destino": "Picante",
+    "ejemplo_origen": "Kay uchuqa hayam.",
+    "ejemplo_traduccion": "Este ají es picante."
+   }
+  ],
+  "leccion_id": 34
+ },
+ {
+  "termino": "Qatqi",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈqat.qe/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Amargo",
+    "definicion_origen": "Qatqi",
+    "definicion_destino": "Amargo",
+    "ejemplo_origen": "Kay uchuqa qatqim.",
+    "ejemplo_traduccion": "Este ají es amargo."
+   }
+  ],
+  "leccion_id": 34
+ },
+ {
+  "termino": "Kachisapa",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ka.t͡ʃi.ˈsa.pa/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Muy salado",
+    "definicion_origen": "Kachisapa",
+    "definicion_destino": "Muy salado",
+    "ejemplo_origen": "Kay uchuqa kachisapam.",
+    "ejemplo_traduccion": "Este ají es muy salado."
+   }
+  ],
+  "leccion_id": 34
+ },
+ {
+  "termino": "Puquq",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈpu.qoq/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Maduro",
+    "definicion_origen": "Puquq",
+    "definicion_destino": "Maduro",
+    "ejemplo_origen": "Kay uchuqa puquqmi.",
+    "ejemplo_traduccion": "Este ají es maduro."
+   }
+  ],
+  "leccion_id": 34
+ },
+ {
+  "termino": "Llullu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈʎu.ʎu/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Tierno",
+    "definicion_origen": "Llullu",
+    "definicion_destino": "Tierno",
+    "ejemplo_origen": "Kay uchuqa llullum.",
+    "ejemplo_traduccion": "Este ají es tierno."
+   }
+  ],
+  "leccion_id": 34
+ },
+ {
+  "termino": "Chawa",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈt͡ʃa.wa/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Crudo",
+    "definicion_origen": "Chawa",
+    "definicion_destino": "Crudo",
+    "ejemplo_origen": "Kay uchuqa chawam.",
+    "ejemplo_traduccion": "Este ají es crudo."
+   }
+  ],
+  "leccion_id": 34
+ },
+ {
+  "termino": "Chayasqa",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/t͡ʃa.ˈjas.qa/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Cocido",
+    "definicion_origen": "Chayasqa",
+    "definicion_destino": "Cocido",
+    "ejemplo_origen": "Kay uchuqa chayasqam.",
+    "ejemplo_traduccion": "Este ají es cocido."
+   }
+  ],
+  "leccion_id": 34
+ },
+ {
+  "termino": "Ñañu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈɲa.ɲu/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Delgado",
+    "definicion_origen": "Ñañu",
+    "definicion_destino": "Delgado",
+    "ejemplo_origen": "Kay sachaqa ñañum.",
+    "ejemplo_traduccion": "Este árbol es delgado."
+   }
+  ],
+  "leccion_id": 35
+ },
+ {
+  "termino": "Raku",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈɾa.ku/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Grueso",
+    "definicion_origen": "Raku",
+    "definicion_destino": "Grueso",
+    "ejemplo_origen": "Kay sachaqa rakum.",
+    "ejemplo_traduccion": "Este árbol es grueso."
+   }
+  ],
+  "leccion_id": 35
+ },
+ {
+  "termino": "Suni",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈsu.ni/",
+  "categorias_ids": [
+   14
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Largo",
+    "definicion_origen": "Suni",
+    "definicion_destino": "Largo",
+    "ejemplo_origen": "Ñawinqa sunim.",
+    "ejemplo_traduccion": "Su ojo es largo."
+   }
+  ],
+  "leccion_id": 36
+ },
+ {
+  "termino": "Kuchuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈku.t͡ʃuj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Cortar",
+    "definicion_origen": "Kuchuy",
+    "definicion_destino": "Cortar",
+    "ejemplo_origen": "Ñuqa kunan kuchuni.",
+    "ejemplo_traduccion": "Yo, ahora: cortar."
+   }
+  ],
+  "leccion_id": 38
+ },
+ {
+  "termino": "Timpuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈtim.puj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Hervir",
+    "definicion_origen": "Timpuy",
+    "definicion_destino": "Hervir",
+    "ejemplo_origen": "Ñuqa kunan timpuni.",
+    "ejemplo_traduccion": "Yo, ahora: hervir."
+   }
+  ],
+  "leccion_id": 38
+ },
+ {
+  "termino": "Kankay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈkan.kaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Asar",
+    "definicion_origen": "Kankay",
+    "definicion_destino": "Asar",
+    "ejemplo_origen": "Ñuqa kunan kankani.",
+    "ejemplo_traduccion": "Yo, ahora: asar."
+   }
+  ],
+  "leccion_id": 38
+ },
+ {
+  "termino": "Chakmay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈt͡ʃak.maj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Barbechar",
+    "definicion_origen": "Chakmay",
+    "definicion_destino": "Barbechar",
+    "ejemplo_origen": "Ñuqa kunan chakmani.",
+    "ejemplo_traduccion": "Yo, ahora: barbechar."
+   }
+  ],
+  "leccion_id": 39
+ },
+ {
+  "termino": "Yapuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈja.puj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Arar",
+    "definicion_origen": "Yapuy",
+    "definicion_destino": "Arar",
+    "ejemplo_origen": "Ñuqa kunan yapuni.",
+    "ejemplo_traduccion": "Yo, ahora: arar."
+   }
+  ],
+  "leccion_id": 39
+ },
+ {
+  "termino": "Qarpay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈqaɾ.paj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Regar",
+    "definicion_origen": "Qarpay",
+    "definicion_destino": "Regar",
+    "ejemplo_origen": "Ñuqa kunan qarpani.",
+    "ejemplo_traduccion": "Yo, ahora: regar."
+   }
+  ],
+  "leccion_id": 39
+ },
+ {
+  "termino": "Rutuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈɾu.tuj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Segar",
+    "definicion_origen": "Rutuy",
+    "definicion_destino": "Segar",
+    "ejemplo_origen": "Ñuqa kunan rutuni.",
+    "ejemplo_traduccion": "Yo, ahora: segar."
+   }
+  ],
+  "leccion_id": 39
+ },
+ {
+  "termino": "Muhu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈmu.hu/",
+  "categorias_ids": [
+   4
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Semilla",
+    "definicion_origen": "Muhu",
+    "definicion_destino": "Semilla",
+    "ejemplo_origen": "Ñuqa muhuta rikuni.",
+    "ejemplo_traduccion": "Yo veo: semilla."
+   }
+  ],
+  "leccion_id": 39
+ },
+ {
+  "termino": "Qatiy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈqa.tij/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Arrear",
+    "definicion_origen": "Qatiy",
+    "definicion_destino": "Arrear",
+    "ejemplo_origen": "Ñuqa kunan qatini.",
+    "ejemplo_traduccion": "Yo, ahora: arrear."
+   }
+  ],
+  "leccion_id": 40
+ },
+ {
+  "termino": "Watay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈwa.taj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Amarrar",
+    "definicion_origen": "Watay",
+    "definicion_destino": "Amarrar",
+    "ejemplo_origen": "Ñuqa kunan watani.",
+    "ejemplo_traduccion": "Yo, ahora: amarrar."
+   }
+  ],
+  "leccion_id": 40
+ },
+ {
+  "termino": "Chaway",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈt͡ʃa.waj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Ordeñar",
+    "definicion_origen": "Chaway",
+    "definicion_destino": "Ordeñar",
+    "ejemplo_origen": "Ñuqa kunan chawani.",
+    "ejemplo_traduccion": "Yo, ahora: ordeñar."
+   }
+  ],
+  "leccion_id": 40
+ },
+ {
+  "termino": "Hampiy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈham.pij/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Curar",
+    "definicion_origen": "Hampiy",
+    "definicion_destino": "Curar",
+    "ejemplo_origen": "Ñuqa kunan hampini.",
+    "ejemplo_traduccion": "Yo, ahora: curar."
+   }
+  ],
+  "leccion_id": 40
+ },
+ {
+  "termino": "Waqaychay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/wa.ˈqaj.t͡ʃaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Cuidar, guardar",
+    "definicion_origen": "Waqaychay",
+    "definicion_destino": "Cuidar, guardar",
+    "ejemplo_origen": "Ñuqa kunan waqaychani.",
+    "ejemplo_traduccion": "Yo, ahora: cuidar, guardar."
+   }
+  ],
+  "leccion_id": 40
+ },
+ {
+  "termino": "Pitay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈpi.taj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Saltar",
+    "definicion_origen": "Pitay",
+    "definicion_destino": "Saltar",
+    "ejemplo_origen": "Ñuqa kunan pitani.",
+    "ejemplo_traduccion": "Yo, ahora: saltar."
+   }
+  ],
+  "leccion_id": 41
+ },
+ {
+  "termino": "Pakakuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/pa.ˈka.kuj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Esconderse",
+    "definicion_origen": "Pakakuy",
+    "definicion_destino": "Esconderse",
+    "ejemplo_origen": "Ñuqa kunan pakakuni.",
+    "ejemplo_traduccion": "Yo, ahora: esconderse."
+   }
+  ],
+  "leccion_id": 41
+ },
+ {
+  "termino": "Maskay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈmas.kaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Buscar",
+    "definicion_origen": "Maskay",
+    "definicion_destino": "Buscar",
+    "ejemplo_origen": "Ñuqa kunan maskani.",
+    "ejemplo_traduccion": "Yo, ahora: buscar."
+   }
+  ],
+  "leccion_id": 41
+ },
+ {
+  "termino": "Chutay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈt͡ʃu.taj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Jalar",
+    "definicion_origen": "Chutay",
+    "definicion_destino": "Jalar",
+    "ejemplo_origen": "Ñuqa kunan chutani.",
+    "ejemplo_traduccion": "Yo, ahora: jalar."
+   }
+  ],
+  "leccion_id": 41
+ },
+ {
+  "termino": "Wikchuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈwik.t͡ʃuj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Lanzar",
+    "definicion_origen": "Wikchuy",
+    "definicion_destino": "Lanzar",
+    "ejemplo_origen": "Ñuqa kunan wikchuni.",
+    "ejemplo_traduccion": "Yo, ahora: lanzar."
+   }
+  ],
+  "leccion_id": 41
+ },
+ {
+  "termino": "Asiy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈa.sij/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Reír",
+    "definicion_origen": "Asiy",
+    "definicion_destino": "Reír",
+    "ejemplo_origen": "Ñuqa kunan asini.",
+    "ejemplo_traduccion": "Yo, ahora: reír."
+   }
+  ],
+  "leccion_id": 41
+ },
+ {
+  "termino": "Atipay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/a.ˈti.paj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Ganar",
+    "definicion_origen": "Atipay",
+    "definicion_destino": "Ganar",
+    "ejemplo_origen": "Ñuqa kunan atipani.",
+    "ejemplo_traduccion": "Yo, ahora: ganar."
+   }
+  ],
+  "leccion_id": 41
+ },
+ {
+  "termino": "Pukllana",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/puk.ˈʎa.na/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Juguete",
+    "definicion_origen": "Pukllana",
+    "definicion_destino": "Juguete",
+    "ejemplo_origen": "Ñuqa pukllanata rikuni.",
+    "ejemplo_traduccion": "Yo veo: juguete."
+   }
+  ],
+  "leccion_id": 41
+ },
+ {
+  "termino": "Kichay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈki.t͡ʃaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Abrir",
+    "definicion_origen": "Kichay",
+    "definicion_destino": "Abrir",
+    "ejemplo_origen": "Ñuqa kunan kichani.",
+    "ejemplo_traduccion": "Yo, ahora: abrir."
+   }
+  ],
+  "leccion_id": 42
+ },
+ {
+  "termino": "Wichqay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈwit͡ʃ.qaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Cerrar",
+    "definicion_origen": "Wichqay",
+    "definicion_destino": "Cerrar",
+    "ejemplo_origen": "Ñuqa kunan wichqani.",
+    "ejemplo_traduccion": "Yo, ahora: cerrar."
+   }
+  ],
+  "leccion_id": 42
+ },
+ {
+  "termino": "Llakikuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ʎa.ˈki.kuj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Entristecerse",
+    "definicion_origen": "Llakikuy",
+    "definicion_destino": "Entristecerse",
+    "ejemplo_origen": "Ñuqa kunan llakikuni.",
+    "ejemplo_traduccion": "Yo, ahora: entristecerse."
+   }
+  ],
+  "leccion_id": 43
+ },
+ {
+  "termino": "Manchakuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/man.ˈt͡ʃa.kuj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Asustarse",
+    "definicion_origen": "Manchakuy",
+    "definicion_destino": "Asustarse",
+    "ejemplo_origen": "Ñuqa kunan manchakuni.",
+    "ejemplo_traduccion": "Yo, ahora: asustarse."
+   }
+  ],
+  "leccion_id": 43
+ },
+ {
+  "termino": "Pinakuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/pi.ˈna.kuj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Enojarse",
+    "definicion_origen": "Pinakuy",
+    "definicion_destino": "Enojarse",
+    "ejemplo_origen": "Ñuqa kunan pinakuni.",
+    "ejemplo_traduccion": "Yo, ahora: enojarse."
+   }
+  ],
+  "leccion_id": 43
+ },
+ {
+  "termino": "Wasichay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/wa.ˈsi.t͡ʃaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Construir una casa",
+    "definicion_origen": "Wasichay",
+    "definicion_destino": "Construir una casa",
+    "ejemplo_origen": "Ñuqa kunan wasichani.",
+    "ejemplo_traduccion": "Yo, ahora: construir una casa."
+   }
+  ],
+  "leccion_id": 44
+ },
+ {
+  "termino": "Pirqay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈpiɾ.qaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Levantar paredes",
+    "definicion_origen": "Pirqay",
+    "definicion_destino": "Levantar paredes",
+    "ejemplo_origen": "Ñuqa kunan pirqani.",
+    "ejemplo_traduccion": "Yo, ahora: levantar paredes."
+   }
+  ],
+  "leccion_id": 44
+ },
+ {
+  "termino": "Qatay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈqa.taj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Techar",
+    "definicion_origen": "Qatay",
+    "definicion_destino": "Techar",
+    "ejemplo_origen": "Ñuqa kunan qatani.",
+    "ejemplo_traduccion": "Yo, ahora: techar."
+   }
+  ],
+  "leccion_id": 44
+ },
+ {
+  "termino": "Llutay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈʎu.taj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Enlucir con barro",
+    "definicion_origen": "Llutay",
+    "definicion_destino": "Enlucir con barro",
+    "ejemplo_origen": "Ñuqa kunan llutani.",
+    "ejemplo_traduccion": "Yo, ahora: enlucir con barro."
+   }
+  ],
+  "leccion_id": 44
+ },
+ {
+  "termino": "Takay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈta.kaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Golpear, martillar",
+    "definicion_origen": "Takay",
+    "definicion_destino": "Golpear, martillar",
+    "ejemplo_origen": "Ñuqa kunan takani.",
+    "ejemplo_traduccion": "Yo, ahora: golpear, martillar."
+   }
+  ],
+  "leccion_id": 44
+ },
+ {
+  "termino": "Tupuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈtu.puj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Medir",
+    "definicion_origen": "Tupuy",
+    "definicion_destino": "Medir",
+    "ejemplo_origen": "Ñuqa kunan tupuni.",
+    "ejemplo_traduccion": "Yo, ahora: medir."
+   }
+  ],
+  "leccion_id": 44
+ },
+ {
+  "termino": "Aysay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈaj.saj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Jalar",
+    "definicion_origen": "Aysay",
+    "definicion_destino": "Jalar",
+    "ejemplo_origen": "Ñuqa kunan aysani.",
+    "ejemplo_traduccion": "Yo, ahora: jalar."
+   }
+  ],
+  "leccion_id": 44
+ },
+ {
+  "termino": "Allichay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/a.ˈʎi.t͡ʃaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Arreglar",
+    "definicion_origen": "Allichay",
+    "definicion_destino": "Arreglar",
+    "ejemplo_origen": "Ñuqa kunan allichani.",
+    "ejemplo_traduccion": "Yo, ahora: arreglar."
+   }
+  ],
+  "leccion_id": 44
+ },
+ {
+  "termino": "Hapiy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈha.pij/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Atrapar",
+    "definicion_origen": "Hapiy",
+    "definicion_destino": "Atrapar",
+    "ejemplo_origen": "Ñuqa kunan hapini.",
+    "ejemplo_traduccion": "Yo, ahora: atrapar."
+   }
+  ],
+  "leccion_id": 45
+ },
+ {
+  "termino": "Qatipay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/qa.ˈti.paj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Perseguir",
+    "definicion_origen": "Qatipay",
+    "definicion_destino": "Perseguir",
+    "ejemplo_origen": "Ñuqa kunan qatipani.",
+    "ejemplo_traduccion": "Yo, ahora: perseguir."
+   }
+  ],
+  "leccion_id": 45
+ },
+ {
+  "termino": "Pallay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈpa.ʎaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Recolectar",
+    "definicion_origen": "Pallay",
+    "definicion_destino": "Recolectar",
+    "ejemplo_origen": "Ñuqa kunan pallani.",
+    "ejemplo_traduccion": "Yo, ahora: recolectar."
+   }
+  ],
+  "leccion_id": 45
+ },
+ {
+  "termino": "Wikuña",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/wi.ˈku.ɲa/",
+  "categorias_ids": [
+   3
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Vicuña",
+    "definicion_origen": "Wikuña",
+    "definicion_destino": "Vicuña",
+    "ejemplo_origen": "Ñuqa wikuñata rikuni.",
+    "ejemplo_traduccion": "Yo veo: vicuña."
+   }
+  ],
+  "leccion_id": 45
+ },
+ {
+  "termino": "Tukay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈtu.kaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Tocar un instrumento",
+    "definicion_origen": "Tukay",
+    "definicion_destino": "Tocar un instrumento",
+    "ejemplo_origen": "Ñuqa kunan tukani.",
+    "ejemplo_traduccion": "Yo, ahora: tocar un instrumento."
+   }
+  ],
+  "leccion_id": 46
+ },
+ {
+  "termino": "Harawiy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ha.ˈɾa.wij/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Recitar poesía",
+    "definicion_origen": "Harawiy",
+    "definicion_destino": "Recitar poesía",
+    "ejemplo_origen": "Ñuqa kunan harawini.",
+    "ejemplo_traduccion": "Yo, ahora: recitar poesía."
+   }
+  ],
+  "leccion_id": 46
+ },
+ {
+  "termino": "Muyuy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈmu.juj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Girar",
+    "definicion_origen": "Muyuy",
+    "definicion_destino": "Girar",
+    "ejemplo_origen": "Ñuqa kunan muyuni.",
+    "ejemplo_traduccion": "Yo, ahora: girar."
+   }
+  ],
+  "leccion_id": 46
+ },
+ {
+  "termino": "Qapariy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/qa.ˈpa.ɾij/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Gritar",
+    "definicion_origen": "Qapariy",
+    "definicion_destino": "Gritar",
+    "ejemplo_origen": "Ñuqa kunan qaparini.",
+    "ejemplo_traduccion": "Yo, ahora: gritar."
+   }
+  ],
+  "leccion_id": 46
+ },
+ {
+  "termino": "Raymichay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ɾaj.ˈmi.t͡ʃaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Celebrar una fiesta",
+    "definicion_origen": "Raymichay",
+    "definicion_destino": "Celebrar una fiesta",
+    "ejemplo_origen": "Ñuqa kunan raymichani.",
+    "ejemplo_traduccion": "Yo, ahora: celebrar una fiesta."
+   }
+  ],
+  "leccion_id": 46
+ },
+ {
+  "termino": "Qina",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈqe.na/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Quena",
+    "definicion_origen": "Qina",
+    "definicion_destino": "Quena",
+    "ejemplo_origen": "Ñuqa qinata rikuni.",
+    "ejemplo_traduccion": "Yo veo: quena."
+   }
+  ],
+  "leccion_id": 46
+ },
+ {
+  "termino": "Pinkullu",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/pin.ˈku.ʎu/",
+  "categorias_ids": [
+   9
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Flauta",
+    "definicion_origen": "Pinkullu",
+    "definicion_destino": "Flauta",
+    "ejemplo_origen": "Ñuqa pinkulluta rikuni.",
+    "ejemplo_traduccion": "Yo veo: flauta."
+   }
+  ],
+  "leccion_id": 46
+ },
+ {
+  "termino": "Akllay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈak.ʎaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Escoger",
+    "definicion_origen": "Akllay",
+    "definicion_destino": "Escoger",
+    "ejemplo_origen": "Ñuqa kunan akllani.",
+    "ejemplo_traduccion": "Yo, ahora: escoger."
+   }
+  ],
+  "leccion_id": 47
+ },
+ {
+  "termino": "Apay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈa.paj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Llevar",
+    "definicion_origen": "Apay",
+    "definicion_destino": "Llevar",
+    "ejemplo_origen": "Ñuqa kunan apani.",
+    "ejemplo_traduccion": "Yo, ahora: llevar."
+   }
+  ],
+  "leccion_id": 47
+ },
+ {
+  "termino": "Qipiy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈqe.pij/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Cargar a la espalda",
+    "definicion_origen": "Qipiy",
+    "definicion_destino": "Cargar a la espalda",
+    "ejemplo_origen": "Ñuqa kunan qipini.",
+    "ejemplo_traduccion": "Yo, ahora: cargar a la espalda."
+   }
+  ],
+  "leccion_id": 47
+ },
+ {
+  "termino": "Chuñuchay",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/t͡ʃu.ˈɲu.t͡ʃaj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Hacer chuño",
+    "definicion_origen": "Chuñuchay",
+    "definicion_destino": "Hacer chuño",
+    "ejemplo_origen": "Ñuqa kunan chuñuchani.",
+    "ejemplo_traduccion": "Yo, ahora: hacer chuño."
+   }
+  ],
+  "leccion_id": 47
+ },
+ {
+  "termino": "Ruway",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈɾu.waj/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Hacer",
+    "definicion_origen": "Ruway",
+    "definicion_destino": "Hacer",
+    "ejemplo_origen": "Ñuqa kunan ruwani.",
+    "ejemplo_traduccion": "Yo, ahora: hacer."
+   }
+  ],
+  "leccion_id": 48
+ },
+ {
+  "termino": "Atiy",
+  "idioma_id": 2,
+  "nivel_dificultad": 2,
+  "transcripcion_fonetica": "/ˈa.tij/",
+  "categorias_ids": [
+   13
+  ],
+  "traducciones": [
+   {
+    "idioma_destino_id": 1,
+    "termino_traducido": "Poder",
+    "definicion_origen": "Atiy",
+    "definicion_destino": "Poder",
+    "ejemplo_origen": "Ñuqa kunan atini.",
+    "ejemplo_traduccion": "Yo, ahora: poder."
+   }
+  ],
+  "leccion_id": 48
+ }
+]

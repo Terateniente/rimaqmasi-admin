@@ -755,7 +755,7 @@ export const Lecciones = () => {
                         </button>
                       </div>
                       {isPreviewMode ? (
-                        <div className="rq-markdown" style={{ minHeight: 135, maxHeight: 300 }}>
+                        <div className="rq-markdown" style={{ minHeight: 135, maxHeight: 360, '--md-accent': watch('color') || undefined }}>
                           <ReactMarkdown>{watch('contenido_lectura') || '*Sin contenido*'}</ReactMarkdown>
                         </div>
                       ) : (
@@ -836,7 +836,7 @@ export const Lecciones = () => {
         <div className="rq-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="leccion-view-title">
           <div className="modal-content-responsive rq-modal-dialog rq-modal-dialog--wizard" style={{ width: 'min(640px, 100%)', maxWidth: 640 }}>
             <div
-              className={`rq-detail-banner${isUploadedIcon(viewingIcon) ? ' rq-detail-banner--image' : ''}`}
+              className="rq-detail-banner"
               style={{
                 '--banner': viewing.color || DEFAULT_COLOR,
                 backgroundImage: isUploadedIcon(viewingIcon) ? `url(${resolveMediaUrl(viewingIcon)})` : undefined,
@@ -844,7 +844,7 @@ export const Lecciones = () => {
             >
               <div className="rq-detail-banner__row">
                 <div className="rq-inline" style={{ gap: 16, minWidth: 0 }}>
-                  <span className="rq-detail-banner__icon" aria-hidden="true"><BookOpen size={28} /></span>
+                  <span className="rq-detail-banner__icon" aria-hidden="true"><BookOpen size={28} strokeWidth={2.5} /></span>
                   <div style={{ minWidth: 0 }}>
                     <span className="rq-overline">Detalles de la Lección</span>
                     <h2 id="leccion-view-title">{viewing.titulo}</h2>
@@ -950,7 +950,7 @@ export const Lecciones = () => {
 
                 <div>
                   <span className="rq-overline">Contenido de lectura (Markdown)</span>
-                  <div className="rq-markdown" style={{ marginTop: 8, maxHeight: 180 }}>
+                  <div className="rq-markdown" style={{ marginTop: 8, maxHeight: 420, '--md-accent': viewing.color || undefined }}>
                     {viewing.contenido_lectura
                       ? <ReactMarkdown>{viewing.contenido_lectura}</ReactMarkdown>
                       : <span className="rq-muted" style={{ fontStyle: 'italic' }}>Sin contenido de lectura.</span>}

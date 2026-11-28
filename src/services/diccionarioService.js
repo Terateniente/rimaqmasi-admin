@@ -94,19 +94,17 @@ export const updateDefinicionStatus = async (id, estado) => {
 };
 
 // --- Examples ---
-export const addEjemplo = async (definicionId, ejemploData) => {
-  if (ejemploData.audio instanceof File) {
-    const formData = new FormData();
-    formData.append('ejemplo_texto', ejemploData.ejemplo_texto);
-    if (ejemploData.traduccion_ejemplo) formData.append('traduccion_ejemplo', ejemploData.traduccion_ejemplo);
-    formData.append('audio', ejemploData.audio);
+// Con audio se envía multipart; sin audio, JSON.
+const ejemploBody = (ejemploData) => {
+  if (!(ejemploData.audio instanceof File)) return ejemploData;
+  const formData = new FormData();
+  Object.entries(ejemploData).forEach(([key, value]) => formData.append(key, value ?? ''));
+  return formData;
+};
 
-    const response = await api.post(`/dictionary/definitions/${definicionId}/examples`, formData);
-    return response.data;
-  } else {
-    const response = await api.post(`/dictionary/definitions/${definicionId}/examples`, ejemploData);
-    return response.data;
-  }
+export const addEjemplo = async (definicionId, ejemploData) => {
+  const response = await api.post(`/dictionary/definitions/${definicionId}/examples`, ejemploBody(ejemploData));
+  return response.data;
 };
 
 export const deleteEjemplo = async (id) => {
@@ -125,12 +123,7 @@ export const getPalabraById = async (id) => {
   return response.data;
 };
 
-export const updatePalabraAudio = async (id, audioFile) => {
-  const formData = new FormData();
-  formData.append('audio', audioFile);
-  const response = await api.patch(`/dictionary/words/${id}/audio`, formData);
-  return response.data;
-};
+export const updatePalabraAudio = (id, audioFile) => updatePalabra(id, { audio: audioFile });
 
 export const updateDefinicion = async (id, definicionData) => {
   // Assuming a generic update endpoint for definitions exists or falls back to standard
@@ -139,8 +132,7 @@ export const updateDefinicion = async (id, definicionData) => {
 };
 
 export const updateEjemplo = async (id, ejemploData) => {
-  // Assuming a generic update endpoint for examples exists or falls back to standard
-  const response = await api.put(`/dictionary/examples/${id}`, ejemploData).catch(() => api.patch(`/dictionary/examples/${id}`, ejemploData));
+  const response = await api.put(`/dictionary/examples/${id}`, ejemploBody(ejemploData));
   return response.data;
 };
 

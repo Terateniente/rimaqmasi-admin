@@ -48,8 +48,8 @@ export const Categorias = () => {
       await deleteCategoria(categoriaId(itemToDelete));
       toast.success('Categoría eliminada exitosamente', { id: toastId });
       fetchData();
-    } catch {
-      toast.error('Error al eliminar la categoría', { id: toastId });
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Error al eliminar la categoría', { id: toastId });
     } finally {
       setItemToDelete(null);
     }
@@ -64,8 +64,8 @@ export const Categorias = () => {
       setEditing(null);
       setConfirmData(null);
       fetchData();
-    } catch {
-      toast.error(`Error al ${isCreate ? 'crear' : 'editar'} la categoría`, { id: toastId });
+    } catch (error) {
+      toast.error(error.response?.data?.message || `Error al ${isCreate ? 'crear' : 'editar'} la categoría`, { id: toastId });
     }
   };
 

@@ -13,11 +13,12 @@ import { PageHeader, EmptyState, Pagination } from '../../components/PageKit';
 
 const ITEMS_PER_PAGE = 5;
 const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+// Los valores son los del enum EstadoMatricula de la API (en femenino).
 const ESTADOS = {
-  activo: { label: 'Activo', tone: 'success', icon: CheckCircle },
-  completado: { label: 'Completado', tone: 'secondary', icon: CheckCircle },
-  pausado: { label: 'Pausado', tone: 'warning', icon: Clock },
-  cancelado: { label: 'Cancelado', tone: 'danger', icon: XCircle },
+  activa: { label: 'Activa', tone: 'success', icon: CheckCircle },
+  completada: { label: 'Completada', tone: 'secondary', icon: CheckCircle },
+  pausada: { label: 'Pausada', tone: 'warning', icon: Clock },
+  cancelada: { label: 'Cancelada', tone: 'danger', icon: XCircle },
 };
 const ESTADO_OPTIONS = Object.entries(ESTADOS).map(([value, e]) => ({ value, label: e.label }));
 
@@ -29,6 +30,7 @@ const fullName = (u) => `${u?.nombres || u?.nombre || ''} ${u?.apellidos || u?.a
 const emailOf = (u) => u?.email || u?.correo || '';
 const isStudent = (u) => !u.rol || u.rol.toLowerCase() === 'estudiante' || u.rol_id === 2;
 const cursoLabel = (c) => (c ? `${c.nombre || `Curso #${cursoId(c)}`} · ${c.nivel || 'A1'}` : '');
+const fechaFinOf = (m) => m?.fecha_finalizacion || m?.fecha_fin || '';
 const formatDate = (value) => {
   if (!value) return '—';
   const d = new Date(value);
@@ -168,7 +170,7 @@ export const Matriculas = () => {
 
   const openForm = (matricula = {}) => {
     reset(matriculaId(matricula)
-      ? { estado: matricula.estado, fecha_fin: matricula.fecha_fin ? matricula.fecha_fin.split('T')[0] : '' }
+      ? { estado: matricula.estado, fecha_fin: fechaFinOf(matricula).split('T')[0] }
       : { usuarios_id: '', cursos_id: '' });
     setEditing(matricula);
   };
@@ -190,10 +192,13 @@ export const Matriculas = () => {
     const toastId = toast.loading(`${isCreate ? 'Creando' : 'Actualizando'} matrícula...`);
     try {
       if (isCreate) {
-        await createMatricula({ usuarios_id: parseInt(data.usuarios_id, 10), cursos_id: parseInt(data.cursos_id, 10) });
+        await createMatricula({ usuario_id: parseInt(data.usuarios_id, 10), curso_id: parseInt(data.cursos_id, 10) });
       } else {
-        const fechaFin = data.fecha_fin ? new Date(data.fecha_fin) : (data.estado === 'completado' ? new Date() : null);
-        await updateMatricula(matriculaId(editing), { estado: data.estado, ...(fechaFin && { fecha_fin: fechaFin.toISOString() }) });
+        // Mediodía UTC: así la fecha elegida no retrocede un día al mostrarse en Perú (UTC-5).
+        let fechaFin = data.fecha_fin ? `${data.fecha_fin}T12:00:00.000Z` : undefined;
+        if (!fechaFin && fechaFinOf(editing)) fechaFin = null; // el administrador borró la fecha
+        else if (!fechaFin && data.estado === 'completada') fechaFin = new Date().toISOString();
+        await updateMatricula(matriculaId(editing), { estado: data.estado, ...(fechaFin !== undefined && { fecha_fin: fechaFin }) });
       }
       toast.success(`Matrícula ${isCreate ? 'creada' : 'actualizada'} exitosamente`, { id: toastId });
       setEditing(null);
@@ -241,10 +246,10 @@ export const Matriculas = () => {
             onValueChange={setStatusFilter}
             options={[
               { value: 'all', label: 'Todos los estados' },
-              { value: 'activo', label: 'Activos' },
-              { value: 'completado', label: 'Completados' },
-              { value: 'pausado', label: 'Pausados' },
-              { value: 'cancelado', label: 'Cancelados' },
+              { value: 'activa', label: 'Activas' },
+              { value: 'completada', label: 'Completadas' },
+              { value: 'pausada', label: 'Pausadas' },
+              { value: 'cancelada', label: 'Canceladas' },
             ]}
           />
         </div>
@@ -287,7 +292,7 @@ export const Matriculas = () => {
                   const StatusIcon = estado?.icon || Clock;
                   const nombre = fullName(usuario) || `Usuario #${m.usuarios_id || m.usuario_id}`;
                   return (
-                    <tr key={id || i} className={m.estado === 'cancelado' ? 'is-muted' : ''}>
+                    <tr key={id || i} className={m.estado === 'cancelada' ? 'is-muted' : ''}>
                       <td><span className="rq-badge">#{String(id).padStart(3, '0')}</span></td>
                       <td>
                         <div className="rq-person" style={{ marginTop: 0, gap: 12 }}>
@@ -310,7 +315,7 @@ export const Matriculas = () => {
                       <td>
                         <div className="rq-cell-stack rq-muted">
                           <span className="rq-inline" style={{ gap: 6 }}><Calendar size={12} aria-hidden="true" /> Inicio: {formatDate(m.fecha_inicio)}</span>
-                          {m.fecha_fin && <span className="rq-inline" style={{ gap: 6 }}><CheckCircle size={12} aria-hidden="true" /> Fin: {formatDate(m.fecha_fin)}</span>}
+                          {fechaFinOf(m) && <span className="rq-inline" style={{ gap: 6 }}><CheckCircle size={12} aria-hidden="true" /> Fin: {formatDate(fechaFinOf(m))}</span>}
                         </div>
                       </td>
                       <td>
@@ -389,7 +394,7 @@ export const Matriculas = () => {
                       <input type="hidden" {...register('estado', { required: 'Requerido' })} />
                       <RimaqSelect
                         ariaLabel="Estado de la matrícula"
-                        value={String(watch('estado') || 'activo')}
+                        value={String(watch('estado') || 'activa')}
                         onValueChange={(val) => setValue('estado', val, { shouldValidate: true })}
                         options={ESTADO_OPTIONS}
                         className="rimaq-select--full-width"

@@ -81,7 +81,7 @@
   padding: 3px 9px;
   border-radius: 8px;
   background: color-mix(in srgb, var(--color-secondary) 9%, transparent);
-  color: var(--color-secondary);
+  color: var(--color-secondary-text);
   font-family: 'Noto Sans', 'Segoe UI', 'Lucida Sans Unicode', sans-serif;
   font-size: 13px;
   font-weight: 600;

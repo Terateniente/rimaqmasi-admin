@@ -28,9 +28,10 @@ test.describe('Diccionario: Categorías y Palabras (E2E)', () => {
 
     await page.goto('/diccionario/palabras');
     await expect(page.getByRole('heading', { name: 'Diccionario' })).toBeVisible();
-    await expect(page.getByText('Ayllu')).toBeVisible();
+    // «Ayllu» sale como término y como traducción: basta con que la fila se vea.
+    await expect(page.getByText('Ayllu').first()).toBeVisible();
 
     await page.getByLabel(/Palabra clave/i).fill('ayllu');
-    await expect(page.getByText('Ayllu')).toBeVisible();
+    await expect(page.getByText('Ayllu').first()).toBeVisible();
   });
 });
